@@ -16,7 +16,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 9 | The second comparison | `lem:cost` | Open |
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Open |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
-| 12 | Returning to Dirichlet characters | `lem:short` | Open |
+| 12 | Returning to Dirichlet characters | `lem:short` | Lemma proved, final projection pending |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Open |
 | 14 | Passing to every smaller modulus | `lem:lift` | Lemma proved, descent pending |
 
@@ -33,4 +33,10 @@ An open section may contain checked intermediate results. Its full statement is 
 * [WeightedCharacters.lean](../BilinearSampling/WeightedCharacters.lean) · `character_gram`, `transform_kernel` and `fibre_kernel` give the finite Fourier identity.
 * [ConductorLift.lean](../BilinearSampling/ConductorLift.lean) · `fibre_weight`, `lift_weight` and `delta_kernel` imply `Sampling.lemma_14_1` for the literal discrepancy `delta` of §1.
 
-Lemma 14.1 is proved. Twenty of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+## Lemma 12.1
+
+* `IntervalExpansion`, `UnitDensity` and `ShortCharacters` prove the expansion, the exact principal density and the conductor estimate `char_error`.
+* `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
+* [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
+
+Lemmas 12.1 and 14.1 are proved. Nineteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.

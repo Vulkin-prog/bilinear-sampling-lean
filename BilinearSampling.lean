@@ -3,3 +3,9 @@ module
 public import BilinearSampling.Seed
 public import BilinearSampling.WeightedCharacters
 public import BilinearSampling.ConductorLift
+public import BilinearSampling.IntervalExpansion
+public import BilinearSampling.UnitDensity
+public import BilinearSampling.ShortCharacters
+public import BilinearSampling.SamplingGram
+public import BilinearSampling.SamplingPrice
+public import BilinearSampling.InverseWave
