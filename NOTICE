@@ -1,0 +1,17 @@
+Bilinear sums in arbitrary residue classes beyond the square-root level
+Brice Pouly. Original paper, version 1 (CC BY 4.0)
+https://doi.org/10.5281/zenodo.25668080
+Hexagon identifier reported by the author · 2612.08650v1
+
+New Lean code is licensed under Apache-2.0.
+The formalization was prepared with substantial assistance from OpenAI Codex (GPT-6).
+Dependencies retain their licenses and authorship.
+
+BilinearSampling/Seed.lean
+Brice Pouly, Sampling.lean (2026), CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/Vulkin-prog/liouville-chowla-c0/blob/d5f127450a43ca814b7a0ffdbad072c9989d72ce/recherche/sampling/Sampling.lean
+Original SHA-256 · 98b0445acb55c3e02f073af5a912cc3ee26da337db2ee0ba09a4e8a304d8c0b6
+The initial checks are adapted to the Lean 4.37.1 module system.
+The original attribution and scope statement are preserved.
+The diagnostic commands are kept outside the proof library.

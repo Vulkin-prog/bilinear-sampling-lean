@@ -1,0 +1,31 @@
+# Proof map for sampling
+
+The table follows the section order and source labels of [the published article](https://doi.org/10.5281/zenodo.25668080).
+An open section may contain checked intermediate results. Its full statement is still pending.
+
+| Section | Subject | Article labels | Status |
+| --- | --- | --- | --- |
+| 1 | How many of the sampled progressions can have a large error? | `th:primes`, `th:main`, `cor:bilinear` | Open |
+| 2 | Comparison with dispersion estimates | Supporting argument | Open |
+| 3 | Why a second average is needed | Supporting argument | Open |
+| 4 | Two measures on the array | `lem:basic`, `lem:point` | Open |
+| 5 | A reciprocal phase on an interval | `lem:inverse` | Open |
+| 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Open |
+| 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Open |
+| 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Open |
+| 9 | The second comparison | `lem:cost` | Open |
+| 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Open |
+| 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
+| 12 | Returning to Dirichlet characters | `lem:short` | Open |
+| 13 | Reducing the conductor cutoff | `prop:reduce` | Open |
+| 14 | Passing to every smaller modulus | `lem:lift` | Open |
+
+## Preliminary verifications
+
+[Seed.lean](../BilinearSampling/Seed.lean) keeps the original namespace `Sampling`.
+
+* §§4, 7 and 8 · `kernel_pairing` through `norm_variation` include adjoints, removal of diagonal terms and the algebra of the penalty. Existence of the minimizer and uniform estimates are separate questions.
+* §§8–11 · `absorb_sqrt` through `different_slopes` include some scalar inequalities, a kernel restriction and identities for the directions. The moment estimates remain open.
+* §§1 and 14 · `full_length_range` through `splitting_example` verify power comparisons and sample parameters. They do not prove the passage to small moduli or either distribution theorem.
+
+The 32 preliminary checks in `BilinearSampling.Seed` have been ported. All 21 numbered statements are open.
