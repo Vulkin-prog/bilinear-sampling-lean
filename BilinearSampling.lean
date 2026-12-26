@@ -1,3 +1,5 @@
 module
 
 public import BilinearSampling.Seed
+public import BilinearSampling.WeightedCharacters
+public import BilinearSampling.ConductorLift

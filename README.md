@@ -8,7 +8,7 @@ PDF SHA-256 · `a6e0041a2513ba544683a2f300fd3d464404d04e74d3dd0069ed71752d0e1288
 
 The main targets are the prime estimate of level 1/2 + 1/900, the maximal mean square for arbitrary long coefficients with a conductor cutoff, and descent to all smaller moduli.
 
-The 32 preliminary checks in `BilinearSampling.Seed` have been ported. All 21 numbered statements are open. No Palomar submission has been made for this work.
+Lemma 14.1 is proved. Twenty of the 21 numbered statements remain open, including Theorems 1.1 and 1.2. No Palomar submission has been made for this work.
 
 [Proof map](docs/proof-map.md) · [Changes and limitations](docs/changes.md) · [Credits and licensing](NOTICE)
 
@@ -22,3 +22,5 @@ lake build
 ```
 
 The preliminary checks retain the author's CC BY 4.0 license. New code is licensed under Apache-2.0. OpenAI Codex (GPT-6) assisted with the port and verification.
+
+The pinned dependency [PrimeVariance](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce) supplies character orthogonality and conductor inversion. Its proof is independent of the zero results in that repository.

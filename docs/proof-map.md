@@ -18,7 +18,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
 | 12 | Returning to Dirichlet characters | `lem:short` | Open |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Open |
-| 14 | Passing to every smaller modulus | `lem:lift` | Open |
+| 14 | Passing to every smaller modulus | `lem:lift` | Lemma proved, descent pending |
 
 ## Preliminary verifications
 
@@ -28,4 +28,9 @@ An open section may contain checked intermediate results. Its full statement is 
 * §§8–11 · `absorb_sqrt` through `different_slopes` include some scalar inequalities, a kernel restriction and identities for the directions. The moment estimates remain open.
 * §§1 and 14 · `full_length_range` through `splitting_example` verify power comparisons and sample parameters. They do not prove the passage to small moduli or either distribution theorem.
 
-The 32 preliminary checks in `BilinearSampling.Seed` have been ported. All 21 numbered statements are open.
+## Lemma 14.1
+
+* [WeightedCharacters.lean](../BilinearSampling/WeightedCharacters.lean) · `character_gram`, `transform_kernel` and `fibre_kernel` give the finite Fourier identity.
+* [ConductorLift.lean](../BilinearSampling/ConductorLift.lean) · `fibre_weight`, `lift_weight` and `delta_kernel` imply `Sampling.lemma_14_1` for the literal discrepancy `delta` of §1.
+
+Lemma 14.1 is proved. Twenty of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
