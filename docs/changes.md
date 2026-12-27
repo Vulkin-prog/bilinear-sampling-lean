@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Lemmas 4.1, 5.1, 6.1, 12.1 and 14.1 are proved. Sixteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Lemmas 4.1, 4.2, 5.1, 6.1, 12.1 and 14.1 are proved. Fifteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -199,3 +199,11 @@ each divisor shared by the inverse image and the original interval.
 The bounds in Lemma 4.1 hold for arbitrary supports of diameter at
 most N. The conditions used in the combined result are N ≥ 2, QJ = N,
 J² ≤ N and 1 ≤ J ≤ M ≤ Q. Several individual bounds need less.
+
+## §4. Removing the diagonal
+
+At a fixed point, the first inequality of Lemma 4.2 holds with the
+absolute values inside the average. For the pointwise variance one
+factor of the common overhead suffices. For its mean the bound is
+356/J times the original power. This last estimate has an absolute
+constant because the global estimate does.
