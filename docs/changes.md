@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 12.1 and 14.1 are proved. Thirteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 12.1 and 14.1 are proved. Twelve of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -237,3 +237,7 @@ indicator, even off the original interval, has a Fourier expansion of
 total absolute cost at most 3 + 2 log(120N). This strengthens the local
 lemma. The more restrictive size conditions of the main theorems
 have other uses.
+
+### §8, Lemma 8.1
+
+The uniform bound on the low projection from §4 allows a short proof. Sum it against the nonnegative weights on each row, use the cap and average over the moduli. Test the resulting inequality at the projected average of the weighted input itself. The projection identity, a weighted Cauchy inequality and cancellation give the bound with explicit coefficient `128 * overhead N / J`. Cancellation includes the zero energy case. The ordinary adjoint of the high projection has coefficient `88 / J` by Lemma 4.1.

@@ -12,7 +12,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 5 | A reciprocal phase on an interval | `lem:inverse` | Proved, all orders k ≥ 2 |
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Proved |
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Open |
-| 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Open |
+| 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Lemma 8.1 proved |
 | 9 | The second comparison | `lem:cost` | Open |
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Open |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 12.1 and 14.1 are proved. Thirteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 12.1 and 14.1 are proved. Twelve of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -107,3 +107,7 @@ Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 12.1 and 1
 * [BalancedColours](../BilinearSampling/BalancedColours.lean), [IntervalColours](../BilinearSampling/IntervalColours.lean) and [ColourPhases](../BilinearSampling/ColourPhases.lean) · `Colour.covered`, `Colour.bias_square` and `Colour.expansion` prove the partition, the variance and a logarithmic Fourier price even for constant maps.
 * [RandomRows](../BilinearSampling/RandomRows.lean), [RandomSample](../BilinearSampling/RandomSample.lean) and [RandomArray](../BilinearSampling/RandomArray.lean) · `Colour.Orthogonal.sample` controls the mean of the variance over all colourings.
 * [SimultaneousColours](../BilinearSampling/SimultaneousColours.lean) and [Partition](../BilinearSampling/Partition.lean) · `Sampling.lemma_6_3` makes one choice that works for every colour. The second input quantity `Colour.exposure` is the sampled mean of U applied to the squared absolute values.
+
+### Weighted projections in §8
+
+`ArrayAdjoint` and `FiniteProducts` prove the three adjoint identities and the corresponding finite Cauchy inequalities. `RowWeights` proves the projected energy estimate for any nonnegative array with the row caps. `CapProjection` proves `Sampling.lemma_8_1` and the adjoint estimate `Dual.star_energy`.
