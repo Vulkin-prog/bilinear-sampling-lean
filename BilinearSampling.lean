@@ -34,3 +34,4 @@ public import BilinearSampling.CubeSaving
 public import BilinearSampling.ShortInterval
 public import BilinearSampling.Overhead
 public import BilinearSampling.ReciprocalInterval
+public import BilinearSampling.ModePrice

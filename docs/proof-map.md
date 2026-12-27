@@ -66,3 +66,9 @@ Lemmas 5.1, 12.1 and 14.1 are proved. Eighteen of the 21 numbered statements rem
 * [ArcComparison](../BilinearSampling/ArcComparison.lean) · `Arc.periodic_patch` embeds the same interval in the prescribed group and a group of order divisible by q.
 * [CubeSaving](../BilinearSampling/CubeSaving.lean) · `Poles.interval_bound` gives a closed finite bound on every interval of length at most half the ambient order. The numerator may be multiplied by any unit.
 * [ShortInterval](../BilinearSampling/ShortInterval.lean), [Overhead](../BilinearSampling/Overhead.lean) and [ReciprocalInterval](../BilinearSampling/ReciprocalInterval.lean) · `Arc.Window.K_value` and `Arc.K_off` check the exact zero extension. `Sampling.lemma_5_1` gives the uniform bound in the paper with arbitrary positive power loss.
+
+## Sampling shifted products, §6
+
+* [SquarePart](../BilinearSampling/SquarePart.lean) and [MeanSquarePart](../BilinearSampling/MeanSquarePart.lean) · `Poles.saving_lower` bounds the lost primes by the powerful part and a gcd. `Poles.mean_heavy` proves the last assertion of Lemma 6.1 for the whole interval of exponents from 0 to 1/4.
+* [HarmonicFrequency](../BilinearSampling/HarmonicFrequency.lean) · `Arc.weighted_mass` sums the gcd-weighted Fourier coefficients without a restriction on the length of the sampling interval.
+* [SampleSelection](../BilinearSampling/SampleSelection.lean), [SelectionModes](../BilinearSampling/SelectionModes.lean) and [ModePrice](../BilinearSampling/ModePrice.lean) · `Selection.center_fourier` removes the constant term exactly. `Selection.vn_bound` transfers a uniformity estimate on the nonprincipal responses to the sampling discrepancy.

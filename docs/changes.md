@@ -120,3 +120,17 @@ This argument avoids the rational-function Weil bound in §5. It
 does not remove the need for the separate estimates about Kloosterman
 fractions used elsewhere in the paper. Primality of P may still be
 needed for the invertible slopes in the subsequent sampling argument.
+
+## §6. The loss from the modulus
+
+Write v for the largest integer with v² dividing q. The powerful part
+of q divides v³, since e ≤ 3⌊e/2⌋ for e ≥ 2. When 0 ≤ σ ≤ 1/4, the sum
+of its σ-th powers over Q < q ≤ 2Q is therefore at most
+2Q times the sum of n^(−5/4) over positive integers n. This one-variable
+count suffices for all three exponents of Lemma 6.1.
+
+The principal mode is removed with its actual interval cardinality.
+Representatives in a unit class are automatically units. For the other
+modes the estimate retains the gcd loss before summing Fourier
+coefficients. The resulting factor is at most twice the divisor count
+of q times 1 + log q. No rounding of the first average is needed.

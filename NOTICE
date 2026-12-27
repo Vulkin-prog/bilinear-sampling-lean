@@ -41,3 +41,8 @@ Gowers norms is needed.
 Targeted imports from Brice Pouly’s KloostermanNumerators (Apache-2.0).
 https://github.com/Vulkin-prog/kloosterman-numerators-lean/tree/10eb0438cc093ea16e70c6c03ead90046f72bcfa
 Original notices and attributions are preserved in that dependency.
+
+HarmonicFrequency.lean adapts the divisor grouping and pairing of
+opposite frequencies from Brice Pouly’s PrimeResidues (Apache-2.0).
+https://github.com/Vulkin-prog/two-prime-residues-lean/tree/d10c6c135cae8eb9598592ce1e4bd730a51b7ca0/PrimeResidues
+The coefficient and exponent are adapted to the present interval sum.
