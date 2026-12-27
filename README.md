@@ -8,9 +8,9 @@ PDF SHA-256 · `a6e0041a2513ba544683a2f300fd3d464404d04e74d3dd0069ed71752d0e1288
 
 The main targets are the prime estimate of level 1/2 + 1/900, the maximal mean square for arbitrary long coefficients with a conductor cutoff, and descent to all smaller moduli.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 both lemmas in §11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2. No Palomar submission has been made for this work.
+All 15 numbered statements in §§4–11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2. No Palomar submission has been made for this work.
 
-`Sampling.additive` proves the two-colour additive sampling bound of §9 for every interval of diameter at most N, independently of its position. The passage to the maximal character discrepancy is still in progress.
+`Sampling.additive` proves the two-colour additive sampling bound of §9 for every interval of diameter at most N, independently of its position. `Sampling.additive_three` proves the three-colour estimate of §11 for all supports in the indicated dyad. The passage to the maximal character discrepancy is still in progress.
 
 [Lemma 5.1](BilinearSampling/ReciprocalInterval.lean) is verified by an elementary argument based on simultaneous dilations and embedding an interval in two cyclic groups. The estimate holds uniformly for all orders k ≥ 2.
 

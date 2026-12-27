@@ -93,3 +93,9 @@ public import BilinearSampling.InverseImage
 public import BilinearSampling.FiveFactors
 public import BilinearSampling.RemovedPrice
 public import BilinearSampling.RemovedPart
+public import BilinearSampling.RemovedWeight
+public import BilinearSampling.SixthMoment
+public import BilinearSampling.TripleMinimum
+public import BilinearSampling.TripleComparison
+public import BilinearSampling.SeventhRoot
+public import BilinearSampling.ThreeColours

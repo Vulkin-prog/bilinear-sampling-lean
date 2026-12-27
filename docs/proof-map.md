@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 both lemmas in §11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+All 15 numbered statements in §§4–11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -171,3 +171,7 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 ### Large spectral subspace
 
 `OperatorPrice` bounds the operator on an arbitrary input by its second norm. `DoubleWeight` and `InverseImage` specialize to the third colour and the spectral preimage. `FiveFactors` places that preimage first in each block. `RemovedPrice` and `RemovedPart` prove `Sampling.lemma_11_2` for the large spectral subspace.
+
+### End of §11
+
+`RemovedWeight` and `SixthMoment` prove (six) after multiplication by the original sampled energy. `TripleMinimum` and `TripleComparison` compare the three images by two Cauchy inequalities. `SeventhRoot` and `ThreeColours` establish (additive3) as `Sampling.additive_three`.

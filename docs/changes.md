@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 both lemmas in §11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+All 15 numbered statements in §§4–11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -305,3 +305,11 @@ Write C for the supremum of the row weight. The leading term squared is bounded 
     |Kg(n)|² ≤ 2048 overhead(N)² C² J ‖g‖₂².
 
 For the product of the first two images, C is at most J² up to subpower factors. The operator bound is therefore J^(5/2) instead of J⁴. The large spectral component has supremum bounded by J^(11/2) instead of J⁷. The present sixth-order comparison continues to use the price J⁸ per block. The local improvements alone do not lower its threshold.
+
+### End of §11
+
+Two applications of Cauchy's inequality suffice in place of fractional powers in Hölder's inequality. Write L for the minimum of the three squared moduli, r for the reciprocal of the damping factor and E for integration against the sample. Then
+
+    (E L)² ≤ (E r) E(L²/r),     E(L²/r)² ≤ (E L) E(L³/r²).
+
+Using r ≥ 1 and the product bound for L³ gives (E L)³ bounded by (E r)² times H times the sixth moment. The case E L = 0 is included. This keeps all intermediate powers integral until the final seventh root.
