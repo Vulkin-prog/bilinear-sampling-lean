@@ -265,3 +265,7 @@ The same test works for any nonnegative row weight with the stated cap and domin
 ### §9, accounting for coincident shifts
 
 The order-three and order-four estimates are stored separately until the square is formed. A block which can always be used second may admit several representations. For an order-three comparison it can combine equal slopes. For an order-four comparison it can keep them separate when the other block supplies the first pair of distinct slopes. The outside translation is centred at the integer part of the interval origin divided by the modulus. This gives a uniform count even for intervals far from zero.
+
+### Projection price
+
+The absolute phase budget for the projected average of any row array is at most J times the overhead times its normalized first norm. The proof sums only the reduced fractions whose denominators divide the modulus. Applied to the product in Lemma 7.1, this gives the same saving for the full phase expansion as for the pointwise estimate.

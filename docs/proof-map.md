@@ -135,3 +135,7 @@ Both lemmas in §4, Lemma 5.1, all three statements of §6, Lemma 7.1, both lemm
 * `LocalTest` proves (DG) with the diagonal estimated and the bound (gtestnorm) of §10 for any trial weight.
 * `CostPlan`, `ReflectBlock`, `SingleBlock` and `PairBlocks` convert a pair of finite linear combinations to a squared expansion. The two summation variables remain independent.
 * `IntegerTranslate`, `ClassTranslate`, `TranslatedCosts`, `WindowPhase`, `ProjectedPhase` and `OuterCosts` give the cost of the outside translations, colour indicator and low projection.
+
+### Factors of the one-block expression
+
+`InnerProjection` proves the absolute phase budget for a projected product. `SingleFactor`, `MovingNorm` and `LowFactor` expand each punctured row into a finite combination of translated zero extensions and phases. `BlockSlots`, `PackedTail`, `CostedColumn`, `Reprice` and `MultiplyBundles` track both designated positions and every further factor. The multiplication lemmas account for all tuples in products of two, three or five sums.

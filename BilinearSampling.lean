@@ -50,3 +50,4 @@ public import BilinearSampling.GradientLemma
 public import BilinearSampling.FourthMoment
 public import BilinearSampling.OuterCosts
 public import BilinearSampling.LocalTest
+public import BilinearSampling.MultiplyBundles
