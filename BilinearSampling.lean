@@ -82,3 +82,8 @@ public import BilinearSampling.FourthBudget
 public import BilinearSampling.FourthTest
 public import BilinearSampling.FourthPrice
 public import BilinearSampling.TwoImages
+public import BilinearSampling.SpectralCoordinates
+public import BilinearSampling.SpectralSplit
+public import BilinearSampling.SpectralWindow
+public import BilinearSampling.WindowOperator
+public import BilinearSampling.WindowSplit

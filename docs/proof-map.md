@@ -163,3 +163,7 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 ### First two images in §11
 
 `OffColour` applies Lemma 10.2 to the first image. `FourthBudget` and `FourthTest` estimate the diagonal and the second norm on the other colour. `FourthPrice` pays for three factors. `TwoImages` proves `Sampling.lemma_11_1`.
+
+### Spectral construction
+
+`SpectralCoordinates` and `SpectralSplit` give the orthogonal spectral cut and the inverse on the large subspace of a finite-dimensional Hermitian operator. `SpectralWindow` identifies supported sequences with their restriction to the chosen colour. `WindowOperator` identifies the operator and proves its symmetry. `WindowSplit` proves (large) for the actual spectral projection in §11.

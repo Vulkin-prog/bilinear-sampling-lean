@@ -293,3 +293,7 @@ The statement `Three.Part.local_weight` accepts every bounded nonnegative functi
 ### §11. Lemma 11.1
 
 The damped fourth moment estimate holds for every ordered pair of distinct colours. The same row cap bounds the projection by the normalized first norm and avoids the larger supremum price. The order-four error is taken with the full price J⁶ for the square, giving more than the J^(−4) needed here. The kernel estimates and the construction of the three parts impose their own scales.
+
+### Spectral cut in §11
+
+The cut uses the eigenvalues of the self-adjoint operator restricted to the intersection of the third colour with the interval. Equality at the threshold 1/J³ belongs to the small subspace. The large subspace supplies a preimage by division by the nonzero eigenvalues. The norm, inner product and orthogonality equalities are transferred back to the sequences with the factor 1/N. The construction includes an empty intersection with the third colour.
