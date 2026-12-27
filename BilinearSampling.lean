@@ -106,3 +106,7 @@ public import BilinearSampling.KernelMaximum
 public import BilinearSampling.MeanTransfer
 public import BilinearSampling.Sizes
 public import BilinearSampling.MainEstimate
+public import BilinearSampling.FlexibleSieve
+public import BilinearSampling.LogarithmicMaximum
+public import BilinearSampling.ChangeCutoff
+public import BilinearSampling.MiddleBand

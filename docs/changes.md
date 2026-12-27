@@ -319,3 +319,15 @@ Using r ≥ 1 and the product bound for L³ gives (E L)³ bounded by (E r)² tim
 Theorem 1.2 holds with the same right hand side when the normalization stays J = N/Q and the conductor cutoff is any D with J ≤ D and D⁴ ≤ M. Increasing D need not reduce the discrepancy at a particular observation. The argument removes additive frequencies up to J, projects onto multiplicative conductors above D, and controls the entire low-conductor complement using the short-character sampling bound. Its cost is uniform on this larger range.
 
 For the two-colour case the support may be any translated interval of diameter at most N in the natural numbers. The dyadic condition on its location is needed only for the three-colour incidence estimate. In particular the interval completion uses its length alone.
+
+### §13 · One additive projection for the entire correction
+
+Write J = N/Q. Take 1 ≤ D ≤ R, D ≤ J, and suppose R⁴ τ(q)² ≤ M throughout the dyad. With normalization 1/J, the maximal mean square of the difference of the two discrepancies is at most
+
+    (11 log N)² (1760/D) (∑ |A(n)|² / N),      log N ≥ 1.
+
+This holds on any support of diameter at most N in the natural numbers. The proof does not need a divisor bound on the coefficients. To recover q/N in the paper the right hand side can be multiplied by four.
+
+Remove the additive frequencies of reduced denominator at most D from the row to obtain V. The high-conductor projections at D and at R are both unchanged on the units. Their difference is the difference of the two low projections of **the same** V in reverse order. The short sampling estimate bounds each low projection by five times the full mean square of V. The additive large sieve from §8 now pays 88/D for V by extending its upper summation limit to 2N/D. Fourier completion preserves the coefficient energy and costs the displayed logarithm squared.
+
+This replaces the Möbius expansion over divisors of q, the dyadic sum over primitive conductors and the multiplicative large sieve in the proof of (mls). A separate input is still needed for the characters below a logarithmic cutoff in the Siegel–Walfisz case.

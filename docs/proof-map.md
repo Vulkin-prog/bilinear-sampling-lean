@@ -180,3 +180,9 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 
 * `IntervalMaximum`, `Width`, `MaximalFourier` and `KernelMaximum` · the Fourier coefficients of any interval contained in the support admit a common summable majorant. The supremum over intervals is taken inside the average over m. The outer maximum over units remains independent for each q.
 * `MeanTransfer`, `Sizes` and `MainEstimate` · `Maximal.maximal_eq` unfolds the discrepancy, `Maximal.Sizes.bounded_maximum` proves both estimates before absorbing losses, `Maximal.extended` allows larger conductor cutoffs, and `Sampling.theorem_1_2` uses the real lengths and endpoints of the paper.
+
+### §13 · Changing the conductor cutoff
+
+* `FlexibleSieve` · the additive sieve applies to the residual band above D at unchanged normalization J, with upper bound 88/D times the mean square.
+* `LogarithmicMaximum` · interval completion costs at most (11 log N)² for log N ≥ 1 and preserves pointwise absolute values.
+* `ChangeCutoff` and `MiddleBand` · `Reduction.middle_band` controls the maximal conductor correction for arbitrary coefficients. The exact length condition is R⁴ τ(q)² ≤ M throughout the dyad.
