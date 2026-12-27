@@ -331,3 +331,11 @@ This holds on any support of diameter at most N in the natural numbers. The proo
 Remove the additive frequencies of reduced denominator at most D from the row to obtain V. The high-conductor projections at D and at R are both unchanged on the units. Their difference is the difference of the two low projections of **the same** V in reverse order. The short sampling estimate bounds each low projection by five times the full mean square of V. The additive large sieve from §8 now pays 88/D for V by extending its upper summation limit to 2N/D. Fourier completion preserves the coefficient energy and costs the displayed logarithm squared.
 
 This replaces the Möbius expansion over divisors of q, the dyadic sum over primitive conductors and the multiplicative large sieve in the proof of (mls). A separate input is still needed for the characters below a logarithmic cutoff in the Siegel–Walfisz case.
+
+### §13 · Explicit threshold for the logarithmic cutoff
+
+For an integral upper bound K on the divisor exponent let e = 1 + 2·2^(2K) + 4K. On the full interval and for sufficiently large N the mean with normalization q/N is at most
+
+    8 [N^(−η/14) + (11 log N)² (1760/D) (log N)^e]     (1 ≤ D ≤ J₀).
+
+In particular the bound (log N)^(−B) is valid uniformly between (log N)^(B+3+e) and J₀. The threshold is chosen for convenience. For the divisor moments put Fₖ(Y) = ∑_{n≤Y} τ(n)^k/n. Opening one divisor and using submultiplicativity gives Fₖ₊₁(Y) ≤ Fₖ(Y)². Starting with the harmonic sum avoids a separate construction of the higher divisor functions.

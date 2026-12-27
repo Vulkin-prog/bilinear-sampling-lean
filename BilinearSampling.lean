@@ -110,3 +110,13 @@ public import BilinearSampling.FlexibleSieve
 public import BilinearSampling.LogarithmicMaximum
 public import BilinearSampling.ChangeCutoff
 public import BilinearSampling.MiddleBand
+public import BilinearSampling.DivisorMoments
+public import BilinearSampling.ScaleCosts
+public import BilinearSampling.Pieces
+public import BilinearSampling.Scaling
+public import BilinearSampling.PieceMean
+public import BilinearSampling.PieceScales
+public import BilinearSampling.HighBand
+public import BilinearSampling.FullInterval
+public import BilinearSampling.CostAbsorption
+public import BilinearSampling.LogarithmicCutoff

@@ -17,7 +17,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Both lemmas proved |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Both lemmas proved |
 | 12 | Returning to Dirichlet characters | `lem:short` | Proved including the interval maximum |
-| 13 | Reducing the conductor cutoff | `prop:reduce` | Open |
+| 13 | Reducing the conductor cutoff | `prop:reduce` | Logarithmic cutoffs proved, principal cutoff pending |
 | 14 | Passing to every smaller modulus | `lem:lift` | Lemma proved, descent pending |
 
 ## Preliminary verifications
@@ -186,3 +186,7 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 * `FlexibleSieve` · the additive sieve applies to the residual band above D at unchanged normalization J, with upper bound 88/D times the mean square.
 * `LogarithmicMaximum` · interval completion costs at most (11 log N)² for log N ≥ 1 and preserves pointwise absolute values.
 * `ChangeCutoff` and `MiddleBand` · `Reduction.middle_band` controls the maximal conductor correction for arbitrary coefficients. The exact length condition is R⁴ τ(q)² ≤ M throughout the dyad.
+
+* `DivisorMoments` and `ScaleCosts` prove all divisor moments and the logarithmic mean square bound for real exponents by rounding upwards.
+* `Pieces`, `Scaling`, `PieceMean`, `PieceScales` and `HighBand` prove the power saving above the local conductor scale. No condition on twisted sums is used on the individual pieces.
+* `FullInterval`, `CostAbsorption` and `LogarithmicCutoff` · `Reduction.full_interval` gives a simultaneous bound for every D in [1,J₀]. `Reduction.logarithmic` is the first assertion of Proposition 13.1 with constant one for sufficiently large N.
