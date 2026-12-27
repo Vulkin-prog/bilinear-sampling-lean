@@ -35,3 +35,4 @@ public import BilinearSampling.ShortInterval
 public import BilinearSampling.Overhead
 public import BilinearSampling.ReciprocalInterval
 public import BilinearSampling.ModePrice
+public import BilinearSampling.ThreeArguments

@@ -134,3 +134,17 @@ Representatives in a unit class are automatically units. For the other
 modes the estimate retains the gcd loss before summing Fourier
 coefficients. The resulting factor is at most twice the divisor count
 of q times 1 + log q. No rounding of the first average is needed.
+
+## §6. The second-moment costs
+
+An inert coordinate keeps every previous translation in both copies of
+the remaining product. The proof of the directional inequality works
+on finite abelian groups. It uses no estimate for the mean square of
+a second factor conditional on the first step. The estimate is made
+over the full product with that step included.
+
+Over any finite field, the first two arguments are independent by
+separate changes of variables. At the second step, bounding the fourth
+factor uniformly leaves an exact product of three second moments. One
+needs distinct slopes only in the first block. The second block may
+use the same slope twice.
