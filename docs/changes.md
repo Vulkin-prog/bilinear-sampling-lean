@@ -247,3 +247,9 @@ The uniform bound on the low projection from §4 allows a short proof. Sum it ag
 The normalized error estimate holds on any subset of the dyad (X, 2X] for N ≤ X ≤ NJ². The proof tests against the error on the whole dyad. No partition of the subset into intervals is needed. The unrestricted numerator bound comes from `FreeNumerator.free_bound`, the finite-scale proof of Theorem 2.1 of *Numerators*. The weighted frequency estimate in §6 treats all smaller denominators at once.
 
 For H ≤ J³, the last local bound with J⁻¹⁴ already follows from Q ≥ J¹⁴⁴⁰. This numerical saving concerns the incidence estimate alone. Other steps in the three-colour argument have their own scale requirements.
+
+### The first variation in §§7 and 10
+
+On a complementary colour, write the local variance using the periodic row itself since the input vanishes at the point being tested. Subtract the smoothed square divided by J. Polarization and transposition give one self-adjoint weighted operator. Its diagonal term cancels pointwise before we expand the translated rows. This proves (DG) for an arbitrary real weight and recovers (grad) with the multiplier at a minimizer.
+
+The minimization uses closed disks centred at the data. Their common radius is the unnormalized second norm of the data. The comparison with zero puts every relevant competitor in this compact product after restriction to the finite interval. The penalty is a difference of two squared positive parts. Its derivative is proved directly, including both endpoints of the transition. No uniqueness is required.

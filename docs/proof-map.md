@@ -115,3 +115,9 @@ Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 10.1,
 ### Sample multiplicity in §10
 
 `DensityModes` and `DensityBound` separate the frequencies at reduced denominator √Q. `Incidence.peaks` in `FreeIncidence` uses the unrestricted numerator theorem for the translated dyad. `UniformLoss` controls every fixed power of the auxiliary scale uniformly for all N ≥ 2. `Incidence` proves the decomposition, both bounds and `Sampling.lemma_10_1`.
+
+### Variational identities in §§7 and 10
+
+* `RealAverage` and `QuadraticCorrection` prove the weighted transposition and the identity (DG) as `Variation.diagonal_removed`.
+* `HuberPenalty`, `LineVariation`, `Objective`, `Minimizer` and `Stationarity` prove the scalar derivative at both joins, existence of a global minimizer and its first variation.
+* `Gradient` proves (grad), including the colour restriction, as `Variation.Minimum.formula`.
