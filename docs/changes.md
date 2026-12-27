@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, Lemma 7.1, both lemmas in §8 and Lemmas 10.1, 12.1 and 14.1 are proved. Nine of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8 and Lemmas 10.1, 12.1 and 14.1 are proved. Eight of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -269,3 +269,7 @@ The order-three and order-four estimates are stored separately until the square 
 ### Projection price
 
 The absolute phase budget for the projected average of any row array is at most J times the overhead times its normalized first norm. The proof sums only the reduced fractions whose denominators divide the modulus. Applied to the product in Lemma 7.1, this gives the same saving for the full phase expansion as for the pointwise estimate.
+
+### §7. Local scale in Proposition 7.2
+
+The proof of `Regularization.Split.minimizer_comparison` charges a block of the translated gradient at most a subpower factor times J⁸. Its square costs J¹⁶. Including H J² with H ≤ J² gives J²⁰ Q^(−1/8), at most 1/J as soon as Q ≥ J¹⁶⁸. Thus the local comparison needs the exponent 168 instead of 224. Other tests have separate costs. This calculation alone gives no reduction of the exponent in the main theorems.

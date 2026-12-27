@@ -11,7 +11,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 4 | Two measures on the array | `lem:basic`, `lem:point` | Proved |
 | 5 | A reciprocal phase on an interval | `lem:inverse` | Proved, all orders k ≥ 2 |
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Proved |
-| 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Lemma 7.1 proved |
+| 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Both statements proved |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Both lemmas proved |
 | 9 | The second comparison | `lem:cost` | Open |
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Lemma 10.1 proved |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, Lemma 7.1, both lemmas in §8 and Lemmas 10.1, 12.1 and 14.1 are proved. Nine of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8 and Lemmas 10.1, 12.1 and 14.1 are proved. Eight of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -139,3 +139,7 @@ Both lemmas in §4, Lemma 5.1, all three statements of §6, Lemma 7.1, both lemm
 ### Factors of the one-block expression
 
 `InnerProjection` proves the absolute phase budget for a projected product. `SingleFactor`, `MovingNorm` and `LowFactor` expand each punctured row into a finite combination of translated zero extensions and phases. `BlockSlots`, `PackedTail`, `CostedColumn`, `Reprice` and `MultiplyBundles` track both designated positions and every further factor. The multiplication lemmas account for all tuples in products of two, three or five sums.
+
+### Proposition 7.2
+
+The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to every minimizer of the indicated objective. `RegularFactors` supplies the translated factors, `ScaleBill` evaluates their cost, and `SampleBounds` compares the two sampled arrays. The comparison with a colour uses Lemma 6.3.

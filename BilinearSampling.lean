@@ -51,3 +51,4 @@ public import BilinearSampling.FourthMoment
 public import BilinearSampling.OuterCosts
 public import BilinearSampling.LocalTest
 public import BilinearSampling.MultiplyBundles
+public import BilinearSampling.FirstComparison
