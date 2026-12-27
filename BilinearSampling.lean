@@ -39,3 +39,4 @@ public import BilinearSampling.ThreeArguments
 public import BilinearSampling.ShiftComparison
 public import BilinearSampling.HarmonicSieve
 public import BilinearSampling.CenteredBands
+public import BilinearSampling.ArrayLemma

@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Lemmas 5.1, 6.1, 12.1 and 14.1 are proved. Seventeen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Lemmas 4.1, 5.1, 6.1, 12.1 and 14.1 are proved. Sixteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -185,3 +185,17 @@ matrix is an orthogonal projection on each row including the trivial
 frequency of denominator 1. Each of its components factors through a
 divisor no larger than J. This proves the compatibility with the
 multiplicative cutoff for any threshold at least J.
+
+## §4. Explicit array estimates
+
+The energy of the residual array is bounded by 88/J times the input
+power. The coefficient sum costs at most 6J times the input norm.
+Each individual row has power at most twice the input power. The other
+estimates keep the divisor count explicit until the end. In fact for
+any row V the sampled power of its projection is at most 4τ(q)⁴ times
+the full row power whenever J ≤ M. The proof uses the spacing modulo
+each divisor shared by the inverse image and the original interval.
+
+The bounds in Lemma 4.1 hold for arbitrary supports of diameter at
+most N. The conditions used in the combined result are N ≥ 2, QJ = N,
+J² ≤ N and 1 ≤ J ≤ M ≤ Q. Several individual bounds need less.

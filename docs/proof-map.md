@@ -8,7 +8,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 1 | How many of the sampled progressions can have a large error? | `th:primes`, `th:main`, `cor:bilinear` | Open |
 | 2 | Comparison with dispersion estimates | Supporting argument | Open |
 | 3 | Why a second average is needed | Supporting argument | Open |
-| 4 | Two measures on the array | `lem:basic`, `lem:point` | Open |
+| 4 | Two measures on the array | `lem:basic`, `lem:point` | Lemma 4.1 proved |
 | 5 | A reciprocal phase on an interval | `lem:inverse` | Proved, all orders k ≥ 2 |
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Lemma 6.1 proved |
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Open |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Lemmas 5.1, 6.1, 12.1 and 14.1 are proved. Seventeen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Lemmas 4.1, 5.1, 6.1, 12.1 and 14.1 are proved. Sixteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -86,3 +86,8 @@ Lemmas 5.1, 6.1, 12.1 and 14.1 are proved. Seventeen of the 21 numbered statemen
 * [HarmonicSieve](../BilinearSampling/HarmonicSieve.lean) · `Spectrum.partial_price` and `Spectrum.weighted_sieve` remove the logarithmic loss from summing dyadic estimates.
 * [RowParseval](../BilinearSampling/RowParseval.lean), [RamanujanMatrix](../BilinearSampling/RamanujanMatrix.lean) and [RowBands](../BilinearSampling/RowBands.lean) · `Spectrum.band_self` proves self-adjointness on any band, identified by its reduced denominators.
 * [RowContraction](../BilinearSampling/RowContraction.lean), [RowProjector](../BilinearSampling/RowProjector.lean) and [CenteredBands](../BilinearSampling/CenteredBands.lean) · `Spectrum.band_estimate`, `Spectrum.band_idempotent` and `Spectrum.centered` identify the energy, prove that the matrix is a projection and check its compatibility with the conductor truncation in §12.
+
+* [SampleArray](../BilinearSampling/SampleArray.lean), [DivisorAverage](../BilinearSampling/DivisorAverage.lean) and [ArrayEnergy](../BilinearSampling/ArrayEnergy.lean) · `GridRows.raw_eq` gives the exact normalization. `GridRows.global` proves the bound 88/J times the original power.
+* [ClassCount](../BilinearSampling/ClassCount.lean), [ClassEnergy](../BilinearSampling/ClassEnergy.lean) and [RamanujanVariation](../BilinearSampling/RamanujanVariation.lean) · counting classes on a translated set and controlling Ramanujan sums along a map that reflects congruences.
+* [ProjectionSize](../BilinearSampling/ProjectionSize.lean), [InverseSpacing](../BilinearSampling/InverseSpacing.lean) and [ProjectedSample](../BilinearSampling/ProjectedSample.lean) · `Spectrum.target_separates` verifies this property for the actual inverse map. `Spectrum.projected_power` is the resulting weighted Cauchy bound.
+* [ArrayRange](../BilinearSampling/ArrayRange.lean), [ArrayBounds](../BilinearSampling/ArrayBounds.lean) and [ArrayLemma](../BilinearSampling/ArrayLemma.lean) · `Sampling.lemma_4_1` proves all seven estimates and `Sampling.basic_cost` absorbs the two subpower factors.
