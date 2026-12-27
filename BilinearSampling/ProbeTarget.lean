@@ -32,7 +32,7 @@ variable {N J Q M C R S P H D U₀ L Λ : ℝ} {d q k n l : ℕ}
 variable (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
   (ha : ∀ n ∈ s, ‖A n‖ ≤ 1) (hp : Split N J Q M s u A p)
   (hr : Regular N Q J s (p.part 0 A) (p.group 0) (p.group 1) F)
-  (hi : Interval s) (hq : J^224 ≤ Q) (hh : Q/M ≤ J^2)
+  (hi : Interval s) (hq : J^200 ≤ Q) (hh : Q/M ≤ J^2)
 
 include h hs hl ha hp hr hi hq hh
 
@@ -40,7 +40,7 @@ theorem clip_error :
     sample M u (T Q J s F - T Q J s A) ≤ Λ^19 / J := by
   rw [SampleBounds.flip]
   exact hp.minimizer_comparison h hs ha hl hi
-    ((pow_le_pow_right₀ h.j (by decide : 168 ≤ 224)).trans hq) hh hr.minimum
+    ((pow_le_pow_right₀ h.j (by decide : 168 ≤ 200)).trans hq) hh hr.minimum
 
 theorem probe_target :
     sample M u (T Q J s A) + 1/J ≤

@@ -102,6 +102,15 @@ theorem probe_energy (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N
   exact (div_le_self (by have := div_pos h.qp h.mp; positivity) h.j).trans
     (mul_le_mul (hl.asc (by decide)) hh (div_pos h.qp h.mp).le (by positivity))
 
+theorem probe_energy_sharp (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
+    (hh : Q/M ≤ J^2) (u : Choices Q) (Y : Set ℤ) (F : ℕ → ℂ) :
+    √(power N s (probe Q J M Λ s u Y F)) ≤ Λ^9*√J := by
+  have hp := hl.pos
+  have hj := h.jp
+  refine sqrt_le_iff.mpr ⟨by positivity,(probe_power h hs hl u Y F).trans ?_⟩
+  rw [mul_pow,← pow_mul,sq_sqrt hj.le,div_le_iff₀ hj,mul_assoc,← sq]
+  exact mul_le_mul (hl.asc (by decide)) hh (div_pos h.qp h.mp).le (by positivity)
+
 end Mixed
 
 end

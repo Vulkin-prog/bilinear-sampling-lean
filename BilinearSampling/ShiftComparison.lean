@@ -35,7 +35,7 @@ theorem compare (hn : 10 ≤ N) (h : Scales N J Q) (hs : Window N s)
       cost N * (Q/M) * J^(A.width+B.width) * C * ((heavy q:ℝ)/q)^exponent (k+3) := by
   have hj : 0 < J := by linarith [h.j]
   rw [div_le_iff₀ (by positivity)]
-  exact (local_comparison hn h hs hq ha hb hc M a ξ).trans_eq (by
+  exact (local_comparison hn h hs hq ha hb (hc.rated h ha hb) M a ξ).trans_eq (by
     rw [← h.eq]
     field_simp)
 

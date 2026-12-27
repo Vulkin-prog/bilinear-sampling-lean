@@ -54,6 +54,18 @@ theorem example_4000 {B : ℝ} (hb : 0 < B) :
       (X^(1/2+1/1800:ℝ)) ≤ X/(log X)^B :=
   theorem_1_1 (β := 1/1800) (θ := 1/4000) (Or.inr (by norm_num)) hb
 
+/-- A concrete level above the supremum of both original ranges. -/
+theorem example_800 {B : ℝ} (hb : 0 < B) :
+    ∀ᶠ X in atTop, primeError (X^(1/2+1/800:ℝ)) (X^(1/2-1/266:ℝ))
+      (X^(1/2+1/266:ℝ)) ≤ X/(log X)^B :=
+  theorem_1_1 (β := 1/266) (θ := 1/800) first_strict.1 hb
+
+/-- A second example with β below 3θ, also outside the two original ranges. -/
+theorem example_2100 {B : ℝ} (hb : 0 < B) :
+    ∀ᶠ X in atTop, primeError (X^(1/2+1/2100:ℝ)) (X^(1/2-1/1030:ℝ))
+      (X^(1/2+1/1030:ℝ)) ≤ X/(log X)^B :=
+  theorem_1_1 (β := 1/1030) (θ := 1/2100) second_strict.1 hb
+
 end
 end
 end Sampling

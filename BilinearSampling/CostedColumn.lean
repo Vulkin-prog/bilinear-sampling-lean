@@ -79,6 +79,16 @@ theorem Ready.congr (hh : Ready N J Q t p f C) (he : f = g) (hc : C ≤ D) :
     · exact Or.inr ⟨hu,X,hx,hb.mono (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right hc (by positivity)) (by positivity)),he⟩
 
+  | three =>
+    obtain ⟨hj,⟨X,hx,hX⟩,hl⟩ := hf.2
+    refine ⟨hj,⟨X,?_,hX⟩,?_⟩
+    · rcases hx with ⟨h1,h2⟩|⟨he,x,y,z,hx,hy,hz,hb⟩
+      · exact Or.inl ⟨h1.trans hc,h2⟩
+      · exact Or.inr ⟨he,x,y,z,hx,hy,hz,hb.trans (mul_le_mul_of_nonneg_right hc (by positivity))⟩
+    · rcases hl with ⟨Y,hy,⟨x,y,h1,h2,hb⟩,ey⟩|⟨he,ht⟩
+      · exact Or.inl ⟨Y,hy,⟨x,y,h1,h2,hb.trans (mul_le_mul_of_nonneg_right hc (by positivity))⟩,ey⟩
+      · exact Or.inr ⟨he.trans hc,ht⟩
+
 theorem evaluate_sum (he : Displays t f ξ Z) (V : ℤ → ℂ)
     (hv : ∀ n, V n = (Q:ℂ)⁻¹ * ∑ q ∈ segment Q (2*Q), Z n q) :
     Evaluates t f ξ V := by

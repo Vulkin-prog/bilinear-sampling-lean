@@ -33,7 +33,7 @@ variable {N J Q M C R S P H D U₀ L Λ : ℝ} {d q k n l : ℕ}
 variable (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
   (ha : ∀ n ∈ s, ‖A n‖ ≤ 1) (hp : Split N J Q M s u A p)
   (hr : Regular N Q J s (p.part 0 A) (p.group 0) (p.group 1) F)
-  (hi : Interval s) (hq : J^224 ≤ Q) (hh : Q/M ≤ J^2)
+  (hi : Interval s) (hq : J^200 ≤ Q) (hh : Q/M ≤ J^2)
 
 include h hs hl ha hp hr hi hq hh in
 theorem second_comparison (hn : 10 ≤ N) :
@@ -48,7 +48,7 @@ theorem second_comparison (hn : 10 ≤ N) :
   exact second_finish hl h.j (one_le_div h.mp |>.mpr h.sample_hi) hh (power_nn h.np.le s f)
     (probe_target h hs hl ha hp hr hi hq hh) he
     (tested_upper h hs hl hr hc (part_lives p 0 A) hp.disjoint hf hf'
-      (probe_rows h hs hl u _ _) (probe_energy h hs hl hh u _ _) hh hi (hp.simple 1)
+      (probe_rows h hs hl u _ _) (probe_energy_sharp h hs hl hh u _ _) hh hi (hp.simple 1)
       hn hq u rfl (probe_clip h hs hl ha hp hr hi hq hh))
 
 end Mixed
@@ -59,7 +59,7 @@ open GridRows Spectrum Expansion Regularization
 at most N. No constraint on its position or on the residue choices is used. -/
 theorem additive {N J Q M Λ : ℝ} {s : Finset ℕ} {A : ℕ → ℂ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hi : Interval s) (hl : Height N Λ)
-    (hq : J^224 ≤ Q) (hh : Q/M ≤ J^2) (ha : ∀ n ∈ s, ‖A n‖ ≤ 1) (u : Choices Q) :
+    (hq : J^200 ≤ Q) (hh : Q/M ≤ J^2) (ha : ∀ n ∈ s, ‖A n‖ ≤ 1) (u : Choices Q) :
     sample M u (T Q J s A) ≤ Λ^88*(Q/M/J^2)^((1:ℝ)/3) := by
   rcases le_total 10 N with hn|hn
   · obtain ⟨p,hp⟩ := split_exists h hs ha u

@@ -72,6 +72,20 @@ theorem Represents.mirror {u : Column → ℝ → Prop}
   obtain ⟨X,hx,he,rfl⟩ := h
   exact ⟨_,admit_bar hx,ho _ _ he,rfl⟩
 
+theorem triple_bar {o : Bool} (h : Triple N J Q o X) : Triple N J Q o (mirror X) := by
+  cases h with
+  | @make a b c f g u W C ha hb hc hs hf hg hg' hu hu' hw hw' =>
+    have he : mirror (rowBlock Q a b f g (J^2*C) (Shift.factor c u*W)) =
+        rowBlock Q a b (bar f) (bar g) (J^2*C)
+          (Shift.factor c (bar u) * fun n r => conj (W n r)) := by
+      simp only [mirror,rowBlock]
+      unfold bar
+      simp only [map_mul,map_inv₀,Complex.conj_ofReal,map_sum,Pi.mul_apply,Shift.factor]
+    rw [he]
+    exact .make ha hb hc hs (by simpa only [ltwo,bar,Complex.norm_conj] using hf)
+      (by simpa only [ltwo,bar,Complex.norm_conj] using hg) (uniform_bar hg')
+      (by simpa only [ltwo,bar,Complex.norm_conj] using hu) (uniform_bar hu') (tail_bar hw) hw'
+
 theorem Fits.bar (h : Fits N J Q p F C) : Fits N J Q p (Expansion.bar F) C := by
   have hs : ∀ X c, SimpleCost N X c → SimpleCost N (mirror X) c := by
     rintro X c ⟨x,y,hf,hg,he⟩
@@ -92,6 +106,15 @@ theorem Fits.bar (h : Fits N J Q p F C) : Fits N J Q p (Expansion.bar F) C := by
       fun X _ he => hs X _ he
     obtain ⟨hj,hh⟩ := h.2
     exact ⟨hj,hh.imp (Represents.mirror hu') (And.imp_right (Represents.mirror hu'))⟩
+
+  · obtain ⟨hj,⟨X,hx,hX⟩,hl⟩ := h.2
+    refine ⟨hj,⟨mirror X,?_,by rw [← hX];rfl⟩,?_⟩
+    · rcases hx with ⟨he,hx⟩|⟨he,hx⟩
+      · exact Or.inl ⟨he,triple_bar hx⟩
+      · exact Or.inr ⟨admit_bar he,hu _ _ hx⟩
+    · rcases hl with h1|⟨he,Y,hy,ey⟩
+      · exact Or.inl (h1.mirror hs)
+      · exact Or.inr ⟨he,mirror Y,triple_bar hy,by rw [← ey];rfl⟩
 
 end Expansion
 

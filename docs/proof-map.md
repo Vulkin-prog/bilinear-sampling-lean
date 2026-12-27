@@ -216,3 +216,9 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 ### Extended three-colour range
 
 `Incidence.range_power` covers the full family of powers used for the truncation. `Sampling.removed_with_room` and `Three.available_room` give the stronger version of §11 used for the new threshold. `Descent.OriginalRegion.subset` checks the inclusion of the complete original hypothesis in the new one. `Descent.second_range` and `Descent.second_strict` give the projected open interval and a point outside the original union.
+
+### Extended two-colour range
+
+`FourArguments`, `ActualPrice`, `TripleCarrier` and `TripleControl` keep the energy of the third factors in both columns. The cost of the companion permits a collision of its slopes. `ThreeCollisions`, `ThreeShort` and `ThreePhases` check all combinations of shifted and projected terms before squaring. `ThreePrice` and `ThreeSaving` give the strengthened comparison used for the probe. `Mixed.probe_energy_sharp` supplies the needed second moment. The proof of the original Lemma 9.1 is still available for the coarser input.
+
+`Descent.first_range` proves the exact projection of the improved first range and `Descent.first_strict` supplies its new example. Both `Sampling.example_800` and `Sampling.example_2100` are estimates for the actual prime counts.

@@ -36,9 +36,9 @@ variable {c κ u v : ℝ} {m r p : ℕ} {Y₀ T : ℝ}
 variable {β θ ρ σ j j₀ u₀ v₀ : ℝ}
 
 
-/-- The two open regions, with the three-colour improvement. -/
+/-- The two open regions, with the two improved levels. -/
 def Region (β θ : ℝ) : Prop :=
-  (0 < 3*θ ∧ 3*θ < β ∧ 224*β + 222*θ < 1) ∨
+  (0 < 3*θ ∧ 3*θ < β ∧ 200*β + 198*θ < 1) ∨
   (0 < 2*θ ∧ 2*θ < β ∧ 1024*β + 1021*θ < 3/2)
 
 /-- The possible logarithms of J₀ to base X fill an interval of
@@ -59,10 +59,10 @@ structure Plan (k : ℕ) (β θ ρ j₀ j η : ℝ) : Prop where
 theorem interior (h : Region β θ) :
     ∃ (k : ℕ) (ρ j₀ j η : ℝ), Plan k β θ ρ j₀ j η := by
   rcases h with ⟨hp,hb,h⟩|⟨hp,hb,h⟩
-  · have hh : θ < min (β/3) ((1-224*β)/222) := lt_min (by linarith) (by linarith)
+  · have hh : θ < min (β/3) ((1-200*β)/198) := lt_min (by linarith) (by linarith)
     obtain ⟨ρ,ht,hρ⟩ := exists_between hh
     obtain ⟨h1,h2⟩ := lt_min_iff.mp hρ
-    have hu : (β+ρ)/2 < min (β-ρ) ((1/2+ρ)/224) := lt_min (by linarith) (by linarith)
+    have hu : (β+ρ)/2 < min (β-ρ) ((1/2+ρ)/200) := lt_min (by linarith) (by linarith)
     obtain ⟨j₀,hr,hj⟩ := exists_between hu
     obtain ⟨j,hj',hl⟩ := exists_between hj
     obtain ⟨h3,h4⟩ := lt_min_iff.mp hl
@@ -113,6 +113,24 @@ theorem second_range (θ : ℝ) :
   exact ⟨β,by linarith,hb,h3,by linarith⟩
 
 theorem second_strict : Region (1/1030) (1/2100) ∧ ¬ OriginalRegion (1/1030) (1/2100) := by
+  norm_num [Region,OriginalRegion]
+
+end Descent
+
+namespace Descent
+
+theorem first_range (θ : ℝ) :
+    (∃ β : ℝ, 0 < 3*θ ∧ 3*θ < β ∧ 200*β + 198*θ < 1) ↔
+      0 < θ ∧ θ < 1/798 := by
+  constructor
+  · rintro ⟨β,h1,h2,h3⟩
+    constructor <;> linarith
+  rintro ⟨h1,h2⟩
+  have he : 3*θ < (1-198*θ)/200 := by linarith
+  obtain ⟨β,hb,hc⟩ := exists_between he
+  exact ⟨β,by linarith,hb,by linarith⟩
+
+theorem first_strict : Region (1/266) (1/800) ∧ ¬ OriginalRegion (1/266) (1/800) := by
   norm_num [Region,OriginalRegion]
 
 end Descent

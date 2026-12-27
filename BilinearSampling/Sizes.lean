@@ -30,7 +30,7 @@ variable {N J Q M C R S P H D U₀ L Λ X : ℝ} {d k n l : ℕ}
     {F G A B f g : ℕ → ℂ} {s t : Finset ℕ}
     {V W : Rows Q} {u : Choices Q}
 
-def threshold (k : ℕ) : ℕ := if k = 2 then 224 else 1024
+def threshold (k : ℕ) : ℕ := if k = 2 then 200 else 1024
 
 def gamma (k : ℕ) : ℝ := if k = 2 then 1/3 else 1/7
 
@@ -61,7 +61,7 @@ theorem qp : 0 < Q := zero_lt_one.trans_le h.q
 
 theorem np : 0 < N := by linarith [h.two]
 
-theorem lower_power : J^224 ≤ Q := by
+theorem lower_power : J^200 ≤ Q := by
   refine (pow_le_pow_right₀ h.j ?_).trans h.level
   unfold threshold
   split <;> decide
@@ -78,7 +78,7 @@ theorem fourth : J^4 ≤ M := by
   rcases h.branch with rfl|rfl <;> decide
 
 theorem rows : GridRows.Range N J Q M := by
-  have hz : J ≤ Q := (le_self_pow₀ h.j (by decide : 224 ≠ 0)).trans h.lower_power
+  have hz : J ≤ Q := (le_self_pow₀ h.j (by decide : 200 ≠ 0)).trans h.lower_power
   refine ⟨⟨h.q,h.j,h.eq⟩,h.two,?_,
     (le_self_pow₀ h.j (by decide : 4 ≠ 0)).trans h.fourth,(one_le_div h.mp).mp h.lo⟩
   rw [← h.eq,sq]

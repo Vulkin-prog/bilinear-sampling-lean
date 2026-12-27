@@ -6,13 +6,15 @@ PDF SHA-256 · `a6e0041a2513ba544683a2f300fd3d464404d04e74d3dd0069ed71752d0e1288
 
 ## Lean formalization
 
-[Theorem 1.1](BilinearSampling/PrimeTheorem.lean) gives a prime estimate up to level 1/2 + 1/900. [Theorem 1.2](BilinearSampling/MainEstimate.lean) gives the underlying maximal mean square bound for arbitrary long coefficients with a conductor cutoff. [Corollary 1.3](BilinearSampling/BilinearCorollary.lean) allows variable short weights and every smaller modulus.
+[Theorem 1.1](BilinearSampling/PrimeTheorem.lean) gives a prime estimate up to level 1/2 + 1/800, with the original example 1/2 + 1/900 retained. [Theorem 1.2](BilinearSampling/MainEstimate.lean) gives the underlying maximal mean square bound for arbitrary long coefficients with a conductor cutoff. [Corollary 1.3](BilinearSampling/BilinearCorollary.lean) allows variable short weights and every smaller modulus.
 
 All 21 numbered statements of the paper are proved, including Theorems 1.1 and 1.2 and Corollary 1.3. No Palomar submission has been made for this work.
 
 `Sampling.additive` proves the two-colour additive sampling bound of §9 for every interval of diameter at most N, independently of its position. `Sampling.additive_three` proves the three-colour estimate of §11 for all supports in the indicated dyad. `Sampling.theorem_1_2` transfers both estimates to the maximal character discrepancy, including a separate choice of interval for each observation.
 
-The second range of Theorem 1.1 and Corollary 1.3 extends to 0 < 2θ < β and 1024β + 1021θ < 3/2. For every 0 < θ < 1/2046, this allows some β below 3θ. See [the verified region](BilinearSampling/AdmissibleExponents.lean) and [the comparison of orders five and six](docs/changes.md#the-three-colour-level).
+The first range of Theorem 1.1 and Corollary 1.3 extends to 0 < 3θ < β and 200β + 198θ < 1, allowing some β for every 0 < θ < 1/798. This follows by [keeping four independent arguments of the third pair of factors](docs/changes.md#the-two-colour-level).
+
+The second range extends to 0 < 2θ < β and 1024β + 1021θ < 3/2. For every 0 < θ < 1/2046, this allows some β below 3θ. See [the verified region](BilinearSampling/AdmissibleExponents.lean) and [the comparison of orders five and six](docs/changes.md#the-three-colour-level).
 
 [Lemma 5.1](BilinearSampling/ReciprocalInterval.lean) is verified by an elementary argument based on simultaneous dilations and embedding an interval in two cyclic groups. The estimate holds uniformly for all orders k ≥ 2.
 

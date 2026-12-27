@@ -57,7 +57,6 @@ theorem center_agrees (M : ℝ) (a : (ZMod q)ˣ) (h : ∀ n ∈ I, F n = G n) :
 theorem Expression.cost_le (h : Scales N J Q) (hn : 10 ≤ N) (hi : Window N I)
     (hq : (q:ℝ) ≤ 2*N) (M : ℝ) (a : (ZMod q)ˣ) (he : Expression N J Q I K F u) :
     ‖center M I a F‖ ≤ Shift.cost N * N * J^2 * subtotal K u q := by
-  have hj := h.j
   have hp := Shift.cost_pos N
   induction he with
   | empty => simp [center,sampled,coprimeSum,subtotal]

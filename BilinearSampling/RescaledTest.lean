@@ -1,6 +1,6 @@
 module
 
-public import BilinearSampling.MixedExpansion
+public import BilinearSampling.ThreeSaving
 public import BilinearSampling.FourthClosure
 public import BilinearSampling.ProbeWeight
 import Mathlib.Tactic.Linarith
@@ -34,7 +34,7 @@ variable {N J Q M C R S P H D U₀ L Λ : ℝ} {d q k n l : ℕ}
 variable (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
   (hr : Regular N Q J s A X Y F) (ha : Data N s A) (hx : Lives X A) (hd : Disjoint X Y)
   (hf : Lives Y f) (hf' : ∀ n ∈ s, ‖f n‖ ≤ Λ^9*(Q/M))
-  (ht : Bounded (T Q J s f) (Λ^9*(Q/M))) (he : √(power N s f) ≤ Λ^9*J)
+  (ht : Bounded (T Q J s f) (Λ^9*(Q/M))) (he : √(power N s f) ≤ Λ^9*√J)
   (hh : Q/M ≤ J^2)
 
 include h hs hl hr ha hd hf hf' hh
@@ -53,7 +53,7 @@ theorem diagonal_scaled :
 
 include hx ht he in
 theorem test_scaled (hi : Interval s) (hy : Colour.Simple N Y)
-    (hn : 10 ≤ N) (hq : J^224 ≤ Q) (u : Choices Q) :
+    (hn : 10 ≤ N) (hq : J^200 ≤ Q) (u : Choices Q) :
     let w := Mixed.trim J (T Q J s F)
     let G := test J s Y w f
     J^4*sample M u (T Q J s G) ≤ Λ^43 *
@@ -68,14 +68,14 @@ theorem test_scaled (hi : Interval s) (hy : Colour.Simple N Y)
   have hb := (mul_le_mul_of_nonneg_left hg (pow_nonneg hj.le 3)).trans
     (power_scale hl h.j hh hz hw hd'.le)
   have hx' := mul_le_mul_of_nonneg_left hh (pow_nonneg hp.le 9)
-  have hv := test_sample h hs hr ha hx hd (pow_pos hp 9) hf
+  have hv := test_sample_sharp h hs hr ha hx hd (pow_pos hp 9) hf
     (fun n hn' => (hf' n hn').trans hx') (fun i y => (ht i y).trans hx') he hi hy hl
     (k := 9) le_rfl hn hq u
   exact sample_scale hl h.j hz hw hd'.le hb hv
 
 include hx ht he in
 theorem tested_upper (hi : Interval s) (hy : Colour.Simple N Y)
-    (hn : 10 ≤ N) (hq : J^224 ≤ Q) (u : Choices Q)
+    (hn : 10 ≤ N) (hq : J^200 ≤ Q) (u : Choices Q)
     (heq : f = probe Q J M Λ s u Y F)
     (hc : sample M u (clip (Λ^3) (T Q J s F)) ≤ Λ^21*(√(power N s f)+1/J)) :
     J^2*amount (Mixed.trim J (T Q J s F)) (T Q J s f) ≤

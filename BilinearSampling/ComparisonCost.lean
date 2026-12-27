@@ -1,6 +1,6 @@
 module
 
-public import BilinearSampling.BlockResponse
+public import BilinearSampling.ActualPrice
 import Mathlib.NumberTheory.Bertrand
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -59,7 +59,7 @@ theorem field_cost (h : Scales N J Q) (hu : (P:ℝ) ≤ 120*N)
 
 theorem local_comparison (hn : 10 ≤ N) (h : Scales N J Q) (hs : Window N s)
     (hq : (q:ℝ) ≤ 2*N) (ha : Admits N J Q k A) (hb : Admits N J Q k B)
-    (hc : Price N A B C) (M : ℝ) (a : (ZMod q)ˣ) (ξ : ℝ) :
+    (hc : Rated N Q k A B C) (M : ℝ) (a : (ZMod q)ˣ) (ξ : ℝ) :
     ‖center M s a (product A B ξ)‖ ≤
       cost N * N * J^(A.width+B.width) * C * ((heavy q:ℝ)/q)^exponent (k+3) := by
   obtain ⟨P,hP,hp,hu⟩ := ambient h.large
@@ -69,12 +69,12 @@ theorem local_comparison (hn : 10 ≤ N) (h : Scales N J Q) (hs : Window N s)
     rw [pow_succ]
     nlinarith
   have hi : q ≤ P := by exact_mod_cast (show (q:ℝ) ≤ P by linarith)
-  have hc' := hc.nonneg h ha hb
+  have hc' := hc.1
   have hq' := h.q
   have he := vn_bound h.large hs (by linarith : 10*N ≤ (P:ℝ)) ht hi
     (by omega : 2 ≤ k+3) M a (product A B ξ) ξ
     (R := ((P:ℝ)/Q)^(A.width+B.width) * P * C)
-    (by positivity) (fun l _ => hc.response_le h hp hs ha hb _ l ξ)
+    (by positivity) (fun l _ => hc.response_le h hp hs _ l ξ)
   rw [mul_right_comm _ C (2 * overhead N^4)] at he
   exact he.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right (field_cost h hu (Nat.add_le_add ha.width hb.width)) hc')
