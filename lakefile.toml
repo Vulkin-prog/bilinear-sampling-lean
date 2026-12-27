@@ -17,6 +17,11 @@ name = "KloostermanNumerators"
 git = "https://github.com/Vulkin-prog/kloosterman-numerators-lean.git"
 rev = "10eb0438cc093ea16e70c6c03ead90046f72bcfa"
 
+[[require]]
+name = "PrimeResidues"
+git = "https://github.com/Vulkin-prog/two-prime-residues-lean.git"
+rev = "d10c6c135cae8eb9598592ce1e4bd730a51b7ca0"
+
 [[lean_lib]]
 name = "BilinearSampling"
 leanOptions = { autoImplicit = false }

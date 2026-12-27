@@ -11,8 +11,8 @@ complex function of the character. For a weight depending only on the
 conductor, induction leaves the weight unchanged. A sharp cutoff is one
 special case. This proves the identity of the paper for every real D,
 including all repeated prime factors shared by the two moduli. The
-nonunit case is dealt with before imposing the cutoff. The analytic
-passage to small moduli in Corollary 1.3 remains open.
+nonunit case is dealt with before imposing the cutoff. The passage to all smaller
+moduli is verified below by a single weighted lift.
 
 ## §12. Short character sums with a smaller uniform error
 
@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Theorem 1.2, Corollary 1.3 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 remains open, leaving 20 of the 21 numbered statements proved.
+All 21 numbered statements of the paper are proved, including Theorems 1.1 and 1.2 and Corollary 1.3.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -62,8 +62,8 @@ of the units among all classes gives the factor q/φ(q).
 This replaces the absolute error O(τ(q) J⁶/M) in the paper with a
 multiple of B, even when the entries are unbounded. For M ≥ D⁴ one
 can take (1 + 4τ(q)²) B for the whole estimate. More generally the
-constant is 1 + Cτ(q)² if cost(D) D² ≤ CM. In the rest of the
-argument one still needs the two separate additive estimates. This
+constant is 1 + Cτ(q)² if cost(D) D² ≤ CM. The two separate additive
+estimates are verified in §§9 and 11. This
 improvement alone gives no new distribution exponent.
 
 ## §5. An elementary estimate for the complete cube
@@ -357,3 +357,9 @@ This removes the second application of Proposition 13.1 and the dyadic subdivisi
 ### Corollary 1.3
 
 Cauchy in m followed by Cauchy in q with reciprocal weight 1/q suffices on the full initial segment. The only sums left in the latter inequality are the harmonic series and the harmonic energy just estimated. To realize the exponents we choose two strictly interior values j₀ < j and round up X^(β−θ′−j). For sufficiently large X the rounded value is bounded by X^(β−θ′−j₀), so all comparisons of powers are exact. The proof covers all real divisor exponents with one integer rounding, and gives a threshold for C independent of β and θ.
+
+### Siegel–Walfisz for the prime indicator
+
+For a positive integer s ≤ 2N, any prime p > N dividing s must equal s. Thus the extra coprimality condition in (sw) removes **at most one** prime from each subinterval. This improves the logarithmic loss in the observation after Corollary 1.3 and gives κ = 0. The proved nonprincipal prime character bound from PrimeResidues absorbs this term, even for an interval with only one point.
+
+The prime theorem is derived from the principal-cutoff conclusion of the corollary. Every prime of the long interval is a unit at the moduli in question, so the main term uses the full count of primes. The supremum over intervals is taken before the short sum and the maximum over residue classes after that sum.

@@ -3,6 +3,30 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "url": "https://github.com/Vulkin-prog/two-prime-residues-lean.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "d10c6c135cae8eb9598592ce1e4bd730a51b7ca0",
+      "name": "PrimeResidues",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "d10c6c135cae8eb9598592ce1e4bd730a51b7ca0",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/Vulkin-prog/elliott-halberstam-windows-lean.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "4efb3b705af54850a096b06076dcd656c5898155",
+      "name": "EHWindows",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "4efb3b705af54850a096b06076dcd656c5898155",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/Vulkin-prog/kloosterman-numerators-lean.git",
       "type": "git",
       "subDir": null,

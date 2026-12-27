@@ -1,13 +1,13 @@
 # Proof map for sampling
 
 The table follows the section order and source labels of [the published article](https://doi.org/10.5281/zenodo.25668080).
-An open section may contain checked intermediate results. Its full statement is still pending.
+Results quoted for bibliographic comparison are outside the claim of verification.
 
 | Section | Subject | Article labels | Status |
 | --- | --- | --- | --- |
-| 1 | How many of the sampled progressions can have a large error? | `th:primes`, `th:main`, `cor:bilinear` | Theorem 1.2 and Corollary 1.3 proved |
-| 2 | Comparison with dispersion estimates | Supporting argument | Open |
-| 3 | Why a second average is needed | Supporting argument | Open |
+| 1 | How many of the sampled progressions can have a large error? | `th:primes`, `th:main`, `cor:bilinear` | All three results proved |
+| 2 | Comparison with dispersion estimates | Literature comparison | Context |
+| 3 | Why a second average is needed | Proof overview | Implemented in §§4–14 |
 | 4 | Two measures on the array | `lem:basic`, `lem:point` | Proved |
 | 5 | A reciprocal phase on an interval | `lem:inverse` | Proved, all orders k ≥ 2 |
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Proved |
@@ -18,15 +18,15 @@ An open section may contain checked intermediate results. Its full statement is 
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Both lemmas proved |
 | 12 | Returning to Dirichlet characters | `lem:short` | Proved including the interval maximum |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Proved for logarithmic and principal cutoffs |
-| 14 | Passing to every smaller modulus | `lem:lift` | Lifting, descent and Corollary 1.3 proved |
+| 14 | Passing to every smaller modulus | `lem:lift` | Proved including both applications |
 
 ## Preliminary verifications
 
 [Seed.lean](../BilinearSampling/Seed.lean) keeps the original namespace `Sampling`.
 
-* §§4, 7 and 8 · `kernel_pairing` through `norm_variation` include adjoints, removal of diagonal terms and the algebra of the penalty. Existence of the minimizer and uniform estimates are separate questions.
+* §§4, 7 and 8 · `kernel_pairing` through `norm_variation` include adjoints, removal of diagonal terms and the algebra of the penalty. The full minimizer argument is verified in §7.
 * §§8–11 · `absorb_sqrt` through `different_slopes` include some scalar inequalities, a kernel restriction and identities for the directions. The full two-colour bound is now proved below.
-* §§1 and 14 · `full_length_range` through `splitting_example` verify power comparisons and sample parameters. They do not prove the passage to small moduli or either distribution theorem.
+* §§1 and 14 · `full_length_range` through `splitting_example` verify power comparisons and sample parameters. The analytic arguments appear below in §§13–14.
 
 [Hexagon v1](https://hexagonmath.org/2612.08650v1) has the same article text as the archived GitHub copy after removing its cover information and whitespace.
 
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Theorem 1.2, Corollary 1.3 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 remains open, leaving 20 of the 21 numbered statements proved.
+All 21 numbered statements of the paper are proved, including Theorems 1.1 and 1.2 and Corollary 1.3.
 
 ## §12. Removing the small denominators
 
@@ -201,3 +201,9 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 
 * `AuxiliaryLoss`, `InitialBound`, `BilinearForm`, `BilinearCauchy` and `DyadTransfer` · the two Cauchy inequalities use the actual weights at each q and a. The general estimate applies whenever one admissible subdivision is available above the initial segment.
 * `AdmissibleExponents`, `IntegerPieces`, `PlanRealization`, `PowerLengths` and `BilinearCorollary` · `Sampling.corollary_1_3` covers both regions and both cutoffs, with real exponents and the requested log X saving.
+
+### Theorem 1.1
+
+* `PrimeMask` and `PrimeInput` · `PrimeApplication.prime_siegel` verifies the conditional input of Corollary 1.3 for the prime indicator, using the proved prime character bound in the pinned PrimeResidues dependency.
+* `PrimeCounting` and `PrimeDiscrepancy` · `PrimeApplication.exact_count` and `PrimeApplication.prime_error_eq` give the precise counting expression, including the coprimality test on the short factor.
+* `PrimeTheorem` · `Sampling.theorem_1_1`, `Sampling.example_900` and `Sampling.example_4000` give the full two-region theorem and the numerical applications with no arithmetic assumptions left.

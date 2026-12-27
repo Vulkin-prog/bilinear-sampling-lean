@@ -142,3 +142,8 @@ public import BilinearSampling.IntegerPieces
 public import BilinearSampling.PlanRealization
 public import BilinearSampling.PowerLengths
 public import BilinearSampling.BilinearCorollary
+public import BilinearSampling.PrimeMask
+public import BilinearSampling.PrimeCounting
+public import BilinearSampling.PrimeDiscrepancy
+public import BilinearSampling.PrimeInput
+public import BilinearSampling.PrimeTheorem

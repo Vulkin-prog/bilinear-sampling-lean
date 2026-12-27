@@ -46,3 +46,10 @@ HarmonicFrequency.lean adapts the divisor grouping and pairing of
 opposite frequencies from Brice Pouly’s PrimeResidues (Apache-2.0).
 https://github.com/Vulkin-prog/two-prime-residues-lean/tree/d10c6c135cae8eb9598592ce1e4bd730a51b7ca0/PrimeResidues
 The coefficient and exponent are adapted to the present interval sum.
+
+Targeted import of the prime character estimate from Brice Pouly’s PrimeResidues (Apache-2.0).
+https://github.com/Vulkin-prog/two-prime-residues-lean/tree/d10c6c135cae8eb9598592ce1e4bd730a51b7ca0
+The Siegel–Walfisz input is from the EHWindows port of GoldbachLean, copyright 2026 Steve Hubbard.
+Includes code by the PrimeNumberTheoremAnd contributors. Apache License 2.0.
+Original attributions and port notes in that dependency at
+https://github.com/Vulkin-prog/elliott-halberstam-windows-lean/tree/4efb3b705af54850a096b06076dcd656c5898155/THIRD_PARTY/goldbach-lean
