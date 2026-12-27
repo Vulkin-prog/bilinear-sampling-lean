@@ -47,3 +47,4 @@ public import BilinearSampling.CapProjection
 public import BilinearSampling.Incidence
 public import BilinearSampling.Gradient
 public import BilinearSampling.GradientLemma
+public import BilinearSampling.FourthMoment

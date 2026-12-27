@@ -75,20 +75,20 @@ theorem cap_row (h : GridRows.Range N J Q M) (hw : Cap J w) (i : Moduli Q) :
   rw [one_div, inv_mul_eq_div]
   exact div_le_div_of_nonneg_right (num_range h.qp.le i).2 h.jp.le
 
-theorem weight_projection (h : GridRows.Range N J Q M) (hs : Span N s)
-    (hw : Cap J w) (A : ℕ → ℂ) :
-    amount w (projected Q J s A) ≤ 128 * overhead N / J * power N s A := by
+theorem limited_projection (h : GridRows.Range N J Q M) (hs : Span N s)
+    (hw : Positive w) (hc : 0 ≤ C) (hr : ∀ i, ∑ y, w i y ≤ 2*Q*C) (A : ℕ → ℂ) :
+    amount w (projected Q J s A) ≤ 128 * overhead N * C * power N s A := by
   let c := fun q => overhead N / N^2 * contribution s A q J
   have hn := h.np
   have hj := h.jp
   have hq := h.qp
   have hp := overhead_pos N
-  have he (i : Moduli Q) : (∑ y, w i y * ‖projected Q J s A i y‖^2) ≤ 2*Q/J * c (num i) := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_right (cap_row h hw i)
+  have he (i : Moduli Q) : (∑ y, w i y * ‖projected Q J s A i y‖^2) ≤ 2*Q*C * c (num i) := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right (hr i)
       (mul_nonneg (by positivity) (contribution_nn ..)))
     rw [sum_mul]
     exact sum_le_sum fun y _ => mul_le_mul_of_nonneg_left
-      (low_point hj hn (h.size i) (tau_le ((h.cap i).trans h.four)) s A y) (hw.nn i y)
+      (low_point hj hn (h.size i) (tau_le ((h.cap i).trans h.four)) s A y) (hw i y)
   refine (div_le_div_of_nonneg_right (sum_le_sum (fun i _ => he i)) (sq_nonneg _)).trans ?_
   rw [← mul_sum,over_moduli Q c]
   unfold c
@@ -96,11 +96,18 @@ theorem weight_projection (h : GridRows.Range N J Q M) (hs : Span N s)
   have hb := (contribution_sum hq.le hj.le s A).trans
     (mul_le_mul_of_nonneg_left (small_sieve h.large hs hj.le h.sq A) (by positivity))
   refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    hb (by positivity : 0 ≤ overhead N / N^2)) (by positivity : 0 ≤ 2*Q/J))
+    hb (by positivity : 0 ≤ overhead N / N^2)) (by positivity : 0 ≤ 2*Q*C))
     (sq_nonneg _)).trans_eq ?_
   unfold power
   field_simp
   ring
+
+theorem weight_projection (h : GridRows.Range N J Q M) (hs : Span N s)
+    (hw : Cap J w) (A : ℕ → ℂ) :
+    amount w (projected Q J s A) ≤ 128 * overhead N / J * power N s A := by
+  simpa only [mul_one_div] using limited_projection h hs hw.nn (show 0 ≤ 1/J by
+    have := h.jp
+    positivity) (fun i => by simpa only [mul_one_div] using cap_row h hw i) A
 
 end Dual
 

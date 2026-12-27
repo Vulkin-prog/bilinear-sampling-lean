@@ -50,16 +50,23 @@ theorem star_energy (h : Scales N J Q) (hs : Span N s) (V : Rows Q) :
   exact (inner_cs _ _).trans ((mul_le_mul_of_nonneg_right
     (GridRows.global h hs _) hp).trans_eq (by ring))
 
+theorem limited_dual (h : GridRows.Range N J Q M) (hs : Span N s)
+    (hw : Positive w) (hc : 0 ≤ C) (hr : ∀ i, ∑ y, w i y ≤ 2*Q*C) (V : Rows Q) :
+    power N s (viewed J (weigh w V)) ≤ 128 * overhead N * C * amount w V := by
+  have hn := overhead_pos N
+  have hj := h.jp
+  have hp := amount_nn hw V
+  apply cancel (by positivity)
+  rw [← power_test,← projection_dual h.toScales]
+  exact (weight_cs hw _ V).trans ((mul_le_mul_of_nonneg_right
+    (limited_projection h hs hw hc hr _) hp).trans_eq (by ring))
+
 theorem cap_projection (h : GridRows.Range N J Q M) (hs : Span N s)
     (hw : Cap J w) (V : Rows Q) :
     power N s (viewed J (weigh w V)) ≤ 128 * overhead N / J * amount w V := by
-  have hn := overhead_pos N
-  have hj := h.jp
-  have hp := amount_nn hw.nn V
-  apply cancel (by positivity)
-  rw [← power_test,← projection_dual h.toScales]
-  exact (weight_cs hw.nn _ V).trans ((mul_le_mul_of_nonneg_right
-    (weight_projection h hs hw _) hp).trans_eq (by ring))
+  simpa only [mul_one_div] using limited_dual h hs hw.nn (show 0 ≤ 1/J by
+    have := h.jp
+    positivity) (fun i => by simpa only [mul_one_div] using cap_row h hw i) V
 
 end Dual
 
