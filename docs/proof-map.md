@@ -13,7 +13,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Proved |
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Both statements proved |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Both lemmas proved |
-| 9 | The second comparison | `lem:cost` | Open |
+| 9 | The second comparison | `lem:cost` | Lemma 9.1 proved |
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Lemma 10.1 proved |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
 | 12 | Returning to Dirichlet characters | `lem:short` | Lemma and projection proved, interval step pending |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8 and Lemmas 10.1, 12.1 and 14.1 are proved. Eight of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8 and Lemmas 9.1, 10.1, 12.1 and 14.1 are proved. Seven of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -143,3 +143,7 @@ Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in �
 ### Proposition 7.2
 
 The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to every minimizer of the indicated objective. `RegularFactors` supplies the translated factors, `ScaleBill` evaluates their cost, and `SampleBounds` compares the two sampled arrays. The comparison with a colour uses Lemma 6.3.
+
+### Lemma 9.1
+
+`PairedSlopes` handles coincident and distinct shifts and the terms with at least one phase. `CapMass` and `MixedPrice` check the projection and the exact masked product identity. `Sampling.lemma_9_1` in `MixedExpansion` gives the squared expansion of the second test. `Mixed.test_sample` applies the repeated-shift estimate for Q ≥ J²²⁴.

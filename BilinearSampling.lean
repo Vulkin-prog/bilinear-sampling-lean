@@ -52,3 +52,7 @@ public import BilinearSampling.OuterCosts
 public import BilinearSampling.LocalTest
 public import BilinearSampling.MultiplyBundles
 public import BilinearSampling.FirstComparison
+public import BilinearSampling.PairedSlopes
+public import BilinearSampling.CapMass
+public import BilinearSampling.MixedPrice
+public import BilinearSampling.MixedExpansion
