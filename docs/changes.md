@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Theorem 1.2, all 15 numbered statements in §§4–11 and Lemmas 12.1 and 14.1 are proved. Three of the 21 numbered statements remain open, Theorem 1.1, Corollary 1.3 and Proposition 13.1.
+Theorem 1.2 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 and Corollary 1.3 remain open, leaving 19 of the 21 numbered statements proved.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -339,3 +339,7 @@ For an integral upper bound K on the divisor exponent let e = 1 + 2·2^(2K) + 4K
     8 [N^(−η/14) + (11 log N)² (1760/D) (log N)^e]     (1 ≤ D ≤ J₀).
 
 In particular the bound (log N)^(−B) is valid uniformly between (log N)^(B+3+e) and J₀. The threshold is chosen for convenience. For the divisor moments put Fₖ(Y) = ∑_{n≤Y} τ(n)^k/n. Opening one divisor and using submultiplicativity gives Fₖ₊₁(Y) ≤ Fₖ(Y)². Starting with the harmonic sum avoids a separate construction of the higher divisor functions.
+
+### §13 · Principal cutoff
+
+The inequality q/φ(q) ≤ τ(q) suffices here. Its extra divisor weight is paid by the same moment estimate used for the Siegel–Walfisz loss. The proof uses only the primitive-character hypothesis as stated, on the full dyad and every subinterval. In particular it never assumes cancellation for the additive twists used in the other half of the proof.

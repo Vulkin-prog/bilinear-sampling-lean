@@ -120,3 +120,7 @@ public import BilinearSampling.HighBand
 public import BilinearSampling.FullInterval
 public import BilinearSampling.CostAbsorption
 public import BilinearSampling.LogarithmicCutoff
+public import BilinearSampling.SmallTwists
+public import BilinearSampling.SmallProjection
+public import BilinearSampling.SmallMean
+public import BilinearSampling.PrincipalCutoff

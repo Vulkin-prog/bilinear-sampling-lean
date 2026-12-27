@@ -17,7 +17,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Both lemmas proved |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Both lemmas proved |
 | 12 | Returning to Dirichlet characters | `lem:short` | Proved including the interval maximum |
-| 13 | Reducing the conductor cutoff | `prop:reduce` | Logarithmic cutoffs proved, principal cutoff pending |
+| 13 | Reducing the conductor cutoff | `prop:reduce` | Proved for logarithmic and principal cutoffs |
 | 14 | Passing to every smaller modulus | `lem:lift` | Lemma proved, descent pending |
 
 ## Preliminary verifications
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Theorem 1.2, all 15 numbered statements in §§4–11 and Lemmas 12.1 and 14.1 are proved. Three of the 21 numbered statements remain open, Theorem 1.1, Corollary 1.3 and Proposition 13.1.
+Theorem 1.2 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 and Corollary 1.3 remain open, leaving 19 of the 21 numbered statements proved.
 
 ## §12. Removing the small denominators
 
@@ -190,3 +190,5 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 * `DivisorMoments` and `ScaleCosts` prove all divisor moments and the logarithmic mean square bound for real exponents by rounding upwards.
 * `Pieces`, `Scaling`, `PieceMean`, `PieceScales` and `HighBand` prove the power saving above the local conductor scale. No condition on twisted sums is used on the individual pieces.
 * `FullInterval`, `CostAbsorption` and `LogarithmicCutoff` · `Reduction.full_interval` gives a simultaneous bound for every D in [1,J₀]. `Reduction.logarithmic` is the first assertion of Proposition 13.1 with constant one for sufficiently large N.
+
+* `SmallTwists`, `SmallProjection`, `SmallMean` and `PrincipalCutoff` · the small characters are induced from nonprincipal primitive characters with the extra coprimality restriction in (sw). The supremum over intervals is retained. `Sampling.proposition_13_1` proves both conclusions for arbitrary real divisor exponents.
