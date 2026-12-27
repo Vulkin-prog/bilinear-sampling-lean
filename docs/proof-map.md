@@ -9,7 +9,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 2 | Comparison with dispersion estimates | Supporting argument | Open |
 | 3 | Why a second average is needed | Supporting argument | Open |
 | 4 | Two measures on the array | `lem:basic`, `lem:point` | Open |
-| 5 | A reciprocal phase on an interval | `lem:inverse` | Complete periods proved, interval transport pending |
+| 5 | A reciprocal phase on an interval | `lem:inverse` | Proved, all orders k ≥ 2 |
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Open |
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Open |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Open |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Lemmas 12.1 and 14.1 are proved. Nineteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Lemmas 5.1, 12.1 and 14.1 are proved. Eighteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -58,3 +58,11 @@ Lemmas 12.1 and 14.1 are proved. Nineteen of the 21 numbered statements remain o
 * [PolePolynomial](../BilinearSampling/PolePolynomial.lean) and [CubeCollision](../BilinearSampling/CubeCollision.lean) · the numerator is nonzero if just the base pole is isolated. The average proportion of roots away from poles is bounded by 2·2ᵏ divided by the field size.
 * [ReciprocalPhase](../BilinearSampling/ReciprocalPhase.lean) and [CubeScalar](../BilinearSampling/CubeScalar.lean) · complete moments over a finite field are equal for all nonzero numerators, so orthogonality and the root count suffice.
 * [ReciprocalProduct](../BilinearSampling/ReciprocalProduct.lean) and [SimplePrimes](../BilinearSampling/SimplePrimes.lean) · `Sampling.Poles.composite_bound` gives the saving in the complete moment at every positive order.
+
+## §5. From a complete period to the interval in Lemma 5.1
+
+* [ArcCost](../BilinearSampling/ArcCost.lean) and [ArcSupport](../BilinearSampling/ArcSupport.lean) · `Arc.inversion`, `Arc.mass`, `Arc.lift_eq` and `Arc.cut_norm` allow any translated integer arc.
+* [CubeLinear](../BilinearSampling/CubeLinear.lean) · `Poles.twist_support` cancels the real linear phase on supported cubes before the change of group.
+* [ArcComparison](../BilinearSampling/ArcComparison.lean) · `Arc.periodic_patch` embeds the same interval in the prescribed group and a group of order divisible by q.
+* [CubeSaving](../BilinearSampling/CubeSaving.lean) · `Poles.interval_bound` gives a closed finite bound on every interval of length at most half the ambient order. The numerator may be multiplied by any unit.
+* [ShortInterval](../BilinearSampling/ShortInterval.lean), [Overhead](../BilinearSampling/Overhead.lean) and [ReciprocalInterval](../BilinearSampling/ReciprocalInterval.lean) · `Arc.Window.K_value` and `Arc.K_off` check the exact zero extension. `Sampling.lemma_5_1` gives the uniform bound in the paper with arbitrary positive power loss.

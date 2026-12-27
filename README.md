@@ -8,7 +8,9 @@ PDF SHA-256 · `a6e0041a2513ba544683a2f300fd3d464404d04e74d3dd0069ed71752d0e1288
 
 The main targets are the prime estimate of level 1/2 + 1/900, the maximal mean square for arbitrary long coefficients with a conductor cutoff, and descent to all smaller moduli.
 
-Lemmas 12.1 and 14.1 are proved. Nineteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2. No Palomar submission has been made for this work.
+Lemmas 5.1, 12.1 and 14.1 are proved. Eighteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2. No Palomar submission has been made for this work.
+
+[Lemma 5.1](BilinearSampling/ReciprocalInterval.lean) is verified by an elementary argument based on simultaneous dilations and embedding an interval in two cyclic groups. The estimate holds uniformly for all orders k ≥ 2.
 
 In Lemma 12.1 the error factor J² can be replaced by `2 J (1 + 2 log J)`. Lemma 14.1 extends to arbitrary complex weights on the conductor. The projection in §12 now has an error controlled by the full row energy, with no row supremum.
 
@@ -26,3 +28,5 @@ lake build
 The preliminary checks retain the author's CC BY 4.0 license. New code is licensed under Apache-2.0. OpenAI Codex (GPT-6) assisted with the port and verification.
 
 The pinned dependency [PrimeVariance](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce) supplies character orthogonality, conductor identities, the Möbius formula and the primitive Pólya–Vinogradov inequality. These proofs are independent of the zero results in that repository.
+
+The pinned dependency [KloostermanNumerators](https://github.com/Vulkin-prog/kloosterman-numerators-lean/tree/10eb0438cc093ea16e70c6c03ead90046f72bcfa) supplies the chord estimate and additive character identities for the finite transforms.

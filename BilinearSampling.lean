@@ -26,3 +26,11 @@ public import BilinearSampling.ReciprocalPhase
 public import BilinearSampling.CubeScalar
 public import BilinearSampling.ReciprocalProduct
 public import BilinearSampling.SimplePrimes
+public import BilinearSampling.ArcCost
+public import BilinearSampling.CubeLinear
+public import BilinearSampling.ArcSupport
+public import BilinearSampling.ArcComparison
+public import BilinearSampling.CubeSaving
+public import BilinearSampling.ShortInterval
+public import BilinearSampling.Overhead
+public import BilinearSampling.ReciprocalInterval

@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Lemmas 12.1 and 14.1 are proved. Nineteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Lemmas 5.1, 12.1 and 14.1 are proved. Eighteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -90,3 +90,33 @@ b and modulus q, retain each p ∥ q with p not dividing b, and use the
 unit bound for the rest. The result is at most τ(q)^(k+2)/d, where d is
 the product of those retained primes. This estimates the full cube and
 does not assert square-root cancellation in each slice with steps fixed.
+
+## §5. Changing the ambient cyclic group
+
+Let an integer interval have l points, let 2l ≤ P and assume q ≤ P. In
+the cube sum, any equality of pair sums of points of this interval
+modulo P is an equality over the integers. This gives a bijection of
+supported cubes with integer cubes. On each such cube the linear real
+phase cancels at every order k ≥ 2, whether or not its frequency is
+rational. Embed the interval also in the cyclic group of order
+
+    R = q (⌊P/q⌋ + 1).
+
+Thus P < R ≤ 2P. The two unnormalized cube sums agree, so switching
+groups costs (R/P)^((k+1)/2ᵏ) ≤ 2 in the norm. The periodic part on
+the new group is the pullback of a function modulo q. The indicator
+of the interval has Fourier mass at most 3 + 2 log R. Expand just
+this indicator and use the triangle inequality and invariance under
+characters. This proves the finite bound
+
+    ‖K‖_{Uᵏ} ≤ 2 (3 + 2 log(2P)) τ(q) d^(−1/2ᵏ).
+
+Here d is the product of p ∥ q not dividing the frequency h. The unit
+in the numerator has no effect on d. The bound also covers the empty
+interval and a zero numerator. In the scale of Lemma 5.1 the whole
+prefactor is at most N^ε for all sufficiently large N, uniformly in k.
+
+This argument avoids the rational-function Weil bound in §5. It
+does not remove the need for the separate estimates about Kloosterman
+fractions used elsewhere in the paper. Primality of P may still be
+needed for the invertible slopes in the subsequent sampling argument.

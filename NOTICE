@@ -37,3 +37,7 @@ Imports, section wrappers and namespaces have been adapted for this
 library and Lean 4.37.1. The proof bodies are retained. The Apache
 license text is in LICENSE. No dependency on an inverse theorem for
 Gowers norms is needed.
+
+Targeted imports from Brice Pouly’s KloostermanNumerators (Apache-2.0).
+https://github.com/Vulkin-prog/kloosterman-numerators-lean/tree/10eb0438cc093ea16e70c6c03ead90046f72bcfa
+Original notices and attributions are preserved in that dependency.
