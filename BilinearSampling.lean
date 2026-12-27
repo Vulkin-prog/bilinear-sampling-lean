@@ -66,3 +66,14 @@ public import BilinearSampling.FourthScale
 public import BilinearSampling.FourthClosure
 public import BilinearSampling.RescaledTest
 public import BilinearSampling.TwoColours
+public import BilinearSampling.Exposure
+public import BilinearSampling.CleanSupport
+public import BilinearSampling.NormalizedRows
+public import BilinearSampling.NormalizedTruncation
+public import BilinearSampling.ColourAdjoint
+public import BilinearSampling.ThreeParts
+public import BilinearSampling.PartEstimates
+public import BilinearSampling.TrialBounds
+public import BilinearSampling.TrialPrice
+public import BilinearSampling.TrialClosure
+public import BilinearSampling.LocalVariance

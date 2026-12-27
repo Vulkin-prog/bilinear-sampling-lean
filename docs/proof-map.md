@@ -14,7 +14,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Both statements proved |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Both lemmas proved |
 | 9 | The second comparison | `lem:cost` | Lemma and two-colour estimate proved |
-| 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Lemma 10.1 proved |
+| 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Both lemmas proved |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
 | 12 | Returning to Dirichlet characters | `lem:short` | Lemma and projection proved, interval step pending |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Open |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8 and Lemmas 9.1, 10.1, 12.1 and 14.1 are proved. Seven of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 and Lemmas 12.1 and 14.1 are proved. Six of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -153,3 +153,9 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 * `DiskProjection` and `Pullback` implement the disk projection and the exact adjoint identity. `RowCharge` controls the inverse weight on the sample.
 * `PullControl`, `ProbeWeight` and `ProbeTarget` give the adjoint bounds, the lower bound for the weighted product and the return to the original sample.
 * `FourthScale`, `FourthClosure`, `RescaledTest` and `TwoColours` prove the estimate (additive) as `Sampling.additive`. The bound is Λ⁸⁸ (H/J²)^(1/3), with Λ chosen by `Height.absorb`.
+
+### End of §10
+
+* `Exposure`, `CleanSupport` and `NormalizedRows` estimate the normalized adjoint on the part left after removing high incidence.
+* `NormalizedTruncation`, `ColourAdjoint` and `ThreeParts` use the incidence estimate and the partition lemma. `Three.has_trio` supplies the three parts, their comparison with the same reference array and the return inequality.
+* `PartEstimates`, `TrialBounds`, `TrialPrice` and `TrialClosure` apply the test to a bounded nonnegative trial weight. `LocalVariance` proves `Sampling.lemma_10_2`.
