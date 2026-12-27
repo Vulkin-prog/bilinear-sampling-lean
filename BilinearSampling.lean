@@ -99,3 +99,10 @@ public import BilinearSampling.TripleMinimum
 public import BilinearSampling.TripleComparison
 public import BilinearSampling.SeventhRoot
 public import BilinearSampling.ThreeColours
+public import BilinearSampling.IntervalMaximum
+public import BilinearSampling.Width
+public import BilinearSampling.MaximalFourier
+public import BilinearSampling.KernelMaximum
+public import BilinearSampling.MeanTransfer
+public import BilinearSampling.Sizes
+public import BilinearSampling.MainEstimate

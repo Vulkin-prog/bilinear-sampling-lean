@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-All 15 numbered statements in §§4–11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Theorem 1.2, all 15 numbered statements in §§4–11 and Lemmas 12.1 and 14.1 are proved. Three of the 21 numbered statements remain open, Theorem 1.1, Corollary 1.3 and Proposition 13.1.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -313,3 +313,9 @@ Two applications of Cauchy's inequality suffice in place of fractional powers in
     (E L)² ≤ (E r) E(L²/r),     E(L²/r)² ≤ (E L) E(L³/r²).
 
 Using r ≥ 1 and the product bound for L³ gives (E L)³ bounded by (E r)² times H times the sixth moment. The case E L = 0 is included. This keeps all intermediate powers integral until the final seventh root.
+
+### Maxima and the conductor parameter
+
+Theorem 1.2 holds with the same right hand side when the normalization stays J = N/Q and the conductor cutoff is any D with J ≤ D and D⁴ ≤ M. Increasing D need not reduce the discrepancy at a particular observation. The argument removes additive frequencies up to J, projects onto multiplicative conductors above D, and controls the entire low-conductor complement using the short-character sampling bound. Its cost is uniform on this larger range.
+
+For the two-colour case the support may be any translated interval of diameter at most N in the natural numbers. The dyadic condition on its location is needed only for the three-colour incidence estimate. In particular the interval completion uses its length alone.
