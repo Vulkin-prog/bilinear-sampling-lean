@@ -44,3 +44,4 @@ public import BilinearSampling.MeanSpread
 public import BilinearSampling.ArrayComparison
 public import BilinearSampling.Partition
 public import BilinearSampling.CapProjection
+public import BilinearSampling.Incidence

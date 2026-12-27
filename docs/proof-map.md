@@ -14,7 +14,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Open |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Lemma 8.1 proved |
 | 9 | The second comparison | `lem:cost` | Open |
-| 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Open |
+| 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Lemma 10.1 proved |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
 | 12 | Returning to Dirichlet characters | `lem:short` | Lemma and projection proved, interval step pending |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Open |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 12.1 and 14.1 are proved. Twelve of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 10.1, 12.1 and 14.1 are proved. Eleven of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -111,3 +111,7 @@ Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 12.1 
 ### Weighted projections in §8
 
 `ArrayAdjoint` and `FiniteProducts` prove the three adjoint identities and the corresponding finite Cauchy inequalities. `RowWeights` proves the projected energy estimate for any nonnegative array with the row caps. `CapProjection` proves `Sampling.lemma_8_1` and the adjoint estimate `Dual.star_energy`.
+
+### Sample multiplicity in §10
+
+`DensityModes` and `DensityBound` separate the frequencies at reduced denominator √Q. `Incidence.peaks` in `FreeIncidence` uses the unrestricted numerator theorem for the translated dyad. `UniformLoss` controls every fixed power of the auxiliary scale uniformly for all N ≥ 2. `Incidence` proves the decomposition, both bounds and `Sampling.lemma_10_1`.

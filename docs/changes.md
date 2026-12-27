@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 12.1 and 14.1 are proved. Twelve of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 10.1, 12.1 and 14.1 are proved. Eleven of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -241,3 +241,9 @@ have other uses.
 ### §8, Lemma 8.1
 
 The uniform bound on the low projection from §4 allows a short proof. Sum it against the nonnegative weights on each row, use the cap and average over the moduli. Test the resulting inequality at the projected average of the weighted input itself. The projection identity, a weighted Cauchy inequality and cancellation give the bound with explicit coefficient `128 * overhead N / J`. Cancellation includes the zero energy case. The ordinary adjoint of the high projection has coefficient `88 / J` by Lemma 4.1.
+
+### §10, Lemma 10.1
+
+The normalized error estimate holds on any subset of the dyad (X, 2X] for N ≤ X ≤ NJ². The proof tests against the error on the whole dyad. No partition of the subset into intervals is needed. The unrestricted numerator bound comes from `FreeNumerator.free_bound`, the finite-scale proof of Theorem 2.1 of *Numerators*. The weighted frequency estimate in §6 treats all smaller denominators at once.
+
+For H ≤ J³, the last local bound with J⁻¹⁴ already follows from Q ≥ J¹⁴⁴⁰. This numerical saving concerns the incidence estimate alone. Other steps in the three-colour argument have their own scale requirements.
