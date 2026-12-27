@@ -18,7 +18,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Both lemmas proved |
 | 12 | Returning to Dirichlet characters | `lem:short` | Proved including the interval maximum |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Proved for logarithmic and principal cutoffs |
-| 14 | Passing to every smaller modulus | `lem:lift` | Lemma proved, descent pending |
+| 14 | Passing to every smaller modulus | `lem:lift` | Lifting and descent proved, applications pending |
 
 ## Preliminary verifications
 
@@ -192,3 +192,9 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 * `FullInterval`, `CostAbsorption` and `LogarithmicCutoff` · `Reduction.full_interval` gives a simultaneous bound for every D in [1,J₀]. `Reduction.logarithmic` is the first assertion of Proposition 13.1 with constant one for sufficiently large N.
 
 * `SmallTwists`, `SmallProjection`, `SmallMean` and `PrincipalCutoff` · the small characters are induced from nonprincipal primitive characters with the extra coprimality restriction in (sw). The supremum over intervals is retained. `Sampling.proposition_13_1` proves both conclusions for arbitrary real divisor exponents.
+
+### §14 · Descent
+
+* `ClassLifts`, `LiftedRows`, `AbsoluteRow` · the absolute row sum is bounded without a totient loss, and the masked square is controlled by the maximal square at the multiple.
+* `LogPrimes`, `LostTerms`, `PrimeTransfer` · the excluded terms are charged by the logarithms of the prime divisors of mn, at fixed maximizing class. The auxiliary primes are supplied by Mathlib's prime number theorem for the Chebyshev function.
+* `SingleDyad`, `InitialEnergy` · `Descent.descend` controls the entire initial segment by a single high dyad. The logarithm of each prime divisor pays for its multiplicity in the lift.

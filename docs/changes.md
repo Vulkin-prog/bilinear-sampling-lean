@@ -343,3 +343,13 @@ In particular the bound (log N)^(−B) is valid uniformly between (log N)^(B+3+e
 ### §13 · Principal cutoff
 
 The inequality q/φ(q) ≤ τ(q) suffices here. Its extra divisor weight is paid by the same moment estimate used for the Siegel–Walfisz loss. The proof uses only the primitive-character hypothesis as stated, on the full dyad and every subinterval. In particular it never assumes cancellation for the additive twists used in the other half of the proof.
+
+### §14 · A single high dyad
+
+For each q ≤ Y take R = Q/q and weight the primes R < p ≤ 2R by log p. This puts **every** product qp in the same interval (Q, 2Q]. Fix the maximizing class before taking this average. Write U for a common bound on the full absolute normalized row sums. For T ≥ max(1,4MN), provided each such prime weight sum is at least R/2, the following inequality holds.
+
+    ∑_{q≤Y} E_D(q)/q ≤ 4 log(2Q) (∑_{Q<l≤2Q} E_D(l)/Q) + 8(Y/Q) U² log T.
+
+A term excluded because p divides mn is charged at most log(mn) in total. For the lifted part, all representations of l by qp carry total weight at most log l by precisely the same argument. The only prime-counting input is the lower bound on the Chebyshev sum. A pointwise estimate U ≤ 4D² sup |A| follows by complete periods on the long variable for q ≤ N. Vanishing on nonunits cancels the totient in the sum of absolute values.
+
+This removes the second application of Proposition 13.1 and the dyadic subdivision of the initial segment. It also avoids estimating the number of large prime factors separately at each scale.

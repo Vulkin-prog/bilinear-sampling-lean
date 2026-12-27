@@ -124,3 +124,11 @@ public import BilinearSampling.SmallTwists
 public import BilinearSampling.SmallProjection
 public import BilinearSampling.SmallMean
 public import BilinearSampling.PrincipalCutoff
+public import BilinearSampling.ClassLifts
+public import BilinearSampling.LiftedRows
+public import BilinearSampling.AbsoluteRow
+public import BilinearSampling.LogPrimes
+public import BilinearSampling.LostTerms
+public import BilinearSampling.PrimeTransfer
+public import BilinearSampling.SingleDyad
+public import BilinearSampling.InitialEnergy
