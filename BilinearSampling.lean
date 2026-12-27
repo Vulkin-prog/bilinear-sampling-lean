@@ -42,3 +42,4 @@ public import BilinearSampling.CenteredBands
 public import BilinearSampling.ArrayLemma
 public import BilinearSampling.MeanSpread
 public import BilinearSampling.ArrayComparison
+public import BilinearSampling.Partition

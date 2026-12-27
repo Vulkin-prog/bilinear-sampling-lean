@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Lemmas 4.1, 4.2, 5.1, 6.1, 12.1 and 14.1 and Corollary 6.2 are proved. Fourteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 12.1 and 14.1 are proved. Thirteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -220,3 +220,20 @@ The proof first evaluates the discrepancy of the complete square.
 Every residue occurs exactly ⌊J⌋ times. Positivity on the unit classes
 can be used at this point, even when individual terms of the expansion
 have arbitrary complex coefficients.
+
+## §6. The projected variance of a colour
+
+A pointwise bound on a projection coefficient and an average bound on
+its absolute value can be used together. In the diagonal identity for
+the random multipliers, take out just one copy of the largest coefficient.
+Apply the sampled variation estimate of §4 to the other copy. The
+projected variance now costs J/N times a divisor factor, compared with
+J²/N using the pointwise bound twice. Thus N ≥ J² suffices here.
+
+For any positive integer k ≤ 60N, one affine map gives k colours at
+a simultaneous cost of 16k² times overhead(N)³/J times the sum of
+the two input powers. The inverse proportion is at most 2k. Each
+indicator, even off the original interval, has a Fourier expansion of
+total absolute cost at most 3 + 2 log(120N). This strengthens the local
+lemma. The more restrictive size conditions of the main theorems
+have other uses.
