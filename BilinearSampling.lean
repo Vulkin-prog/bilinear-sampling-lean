@@ -147,3 +147,8 @@ public import BilinearSampling.PrimeCounting
 public import BilinearSampling.PrimeDiscrepancy
 public import BilinearSampling.PrimeInput
 public import BilinearSampling.PrimeTheorem
+public import BilinearSampling.PairCount
+public import BilinearSampling.PrimeProducts
+public import BilinearSampling.DivisorWeights
+public import BilinearSampling.WeightedPrimes
+public import BilinearSampling.WeightedPairs

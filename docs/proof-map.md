@@ -207,3 +207,8 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 * `PrimeMask` and `PrimeInput` · `PrimeApplication.prime_siegel` verifies the conditional input of Corollary 1.3 for the prime indicator, using the proved prime character bound in the pinned PrimeResidues dependency.
 * `PrimeCounting` and `PrimeDiscrepancy` · `PrimeApplication.exact_count` and `PrimeApplication.prime_error_eq` give the precise counting expression, including the coprimality test on the short factor.
 * `PrimeTheorem` · `Sampling.theorem_1_1`, `Sampling.example_900` and `Sampling.example_4000` give the full two-region theorem and the numerical applications with no arithmetic assumptions left.
+
+### Consequences for two primes
+
+* `PairCount` and `PrimeProducts` · `Sampling.prime_products` permits both a moving hyperbola and any subset of the short primes. `example_3000` is the case requiring a subdivision in the original range.
+* `DivisorWeights`, `WeightedPrimes` and `WeightedPairs` · `weighted_primes` and `weighted_900` give the weighted counting statement. `weighted_products` allows arbitrary complex weights subject to the divisor bound in the main term and the progression count simultaneously.

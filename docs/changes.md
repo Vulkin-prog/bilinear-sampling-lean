@@ -363,3 +363,7 @@ Cauchy in m followed by Cauchy in q with reciprocal weight 1/q suffices on the f
 For a positive integer s ≤ 2N, any prime p > N dividing s must equal s. Thus the extra coprimality condition in (sw) removes **at most one** prime from each subinterval. This improves the logarithmic loss in the observation after Corollary 1.3 and gives κ = 0. The proved nonprincipal prime character bound from PrimeResidues absorbs this term, even for an interval with only one point.
 
 The prime theorem is derived from the principal-cutoff conclusion of the corollary. Every prime of the long interval is a unit at the moduli in question, so the main term uses the full count of primes. The supremum over intervals is taken before the short sum and the maximum over residue classes after that sum.
+
+### The products in the abstract
+
+The full pairing formula takes a subset of short primes, a product limit and a complex divisor-bounded weight, all allowed to vary simultaneously with the modulus and class. The main term is the weighted count of selected pairs with product coprime to q, divided by φ(q). The normalized discrepancy identity also handles a short prime dividing q. The formal application keeps this condition before summing, so no additional correction for those primes is needed.
