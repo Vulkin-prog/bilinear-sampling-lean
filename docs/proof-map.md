@@ -11,7 +11,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 4 | Two measures on the array | `lem:basic`, `lem:point` | Proved |
 | 5 | A reciprocal phase on an interval | `lem:inverse` | Proved, all orders k ≥ 2 |
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Proved |
-| 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Open |
+| 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Lemma 7.1 proved |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Lemma 8.1 proved |
 | 9 | The second comparison | `lem:cost` | Open |
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Lemma 10.1 proved |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 10.1, 12.1 and 14.1 are proved. Eleven of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 7.1, 8.1, 10.1, 12.1 and 14.1 are proved. Ten of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -121,3 +121,7 @@ Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 10.1,
 * `RealAverage` and `QuadraticCorrection` prove the weighted transposition and the identity (DG) as `Variation.diagonal_removed`.
 * `HuberPenalty`, `LineVariation`, `Objective`, `Minimizer` and `Stationarity` prove the scalar derivative at both joins, existence of a global minimizer and its first variation.
 * `Gradient` proves (grad), including the colour restriction, as `Variation.Minimum.formula`.
+
+### Quantitative conclusions of Lemma 7.1
+
+`Pressure`, `Exceptional`, `ProjectedProduct`, `GradientBounds` and `GradientLemma` prove all the bounds in `Variation.Regular`. The construction `Sampling.lemma_7_1` works for disjoint sets with no covering condition. `Variation.part_data` checks the hypotheses for either part of a bounded input, and `Variation.Minimum.regular` covers every minimizer.

@@ -46,3 +46,4 @@ public import BilinearSampling.Partition
 public import BilinearSampling.CapProjection
 public import BilinearSampling.Incidence
 public import BilinearSampling.Gradient
+public import BilinearSampling.GradientLemma

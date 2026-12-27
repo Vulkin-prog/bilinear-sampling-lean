@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 8.1, 10.1, 12.1 and 14.1 are proved. Eleven of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6 and Lemmas 7.1, 8.1, 10.1, 12.1 and 14.1 are proved. Ten of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -253,3 +253,7 @@ For H ≤ J³, the last local bound with J⁻¹⁴ already follows from Q ≥ J�
 On a complementary colour, write the local variance using the periodic row itself since the input vanishes at the point being tested. Subtract the smoothed square divided by J. Polarization and transposition give one self-adjoint weighted operator. Its diagonal term cancels pointwise before we expand the translated rows. This proves (DG) for an arbitrary real weight and recovers (grad) with the multiplier at a minimizer.
 
 The minimization uses closed disks centred at the data. Their common radius is the unnormalized second norm of the data. The comparison with zero puts every relevant competitor in this compact product after restriction to the finite interval. The penalty is a difference of two squared positive parts. Its derivative is proved directly, including both endpoints of the transition. No uniqueness is required.
+
+### §7, multiplier and exceptional set
+
+For data bounded by 4 and of normalized squared norm at most 32, the mean of the multiplier is at most 64J. The exceptional set has normalized size at most 64/J⁶ and its total normalized variance is at most 16384 times the overhead divided by J⁷. The proof uses no geometry of the two colours beyond disjointness. The pointwise estimate for the projected term alone improves the power J^(5/2) to J^(3/2), up to subpower factors, by counting only denominators dividing the row modulus and applying Cauchy to the weighted product. The J⁴ estimate for the full gradient is unchanged.
