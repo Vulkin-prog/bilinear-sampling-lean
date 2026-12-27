@@ -35,7 +35,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable {b : ℕ → ℝ} {a e r : ℕ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
-    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hn : 10 ≤ N) (hb : Mixed.Trial s Y b)
 
 variable (hg : Part N J Q M Λ ρ s u Z G) (hd : Disjoint Y Z)

@@ -34,7 +34,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable {b : ℕ → ℝ} {a e r : ℕ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
-    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hn : 10 ≤ N) (hb : Mixed.Trial s Y b)
 
 namespace Part
@@ -83,7 +83,7 @@ open GridRows Spectrum Variation Three Expansion
 /-- Lemma 10.2. Only the values of g in the given interval are needed. -/
 theorem lemma_10_2 {N J Q M Λ ρ C : ℝ} {F g : ℕ → ℂ} {s : Finset ℕ}
     {u : Choices Q} {Y : Set ℤ} (h : GridRows.Range N J Q M) (hs : Span N s)
-    (hi : Interval s) (hl : Height N Λ) (hn : 10 ≤ N) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hi : Interval s) (hl : Height N Λ) (hn : 10 ≤ N) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hf : Part N J Q M Λ ρ s u Y F) (hg : ∀ n ∈ s, ‖g n‖ ≤ C)
     (hz : ∀ n ∈ s, (n:ℤ) ∈ Y → g n = 0) :
     mean N s (fun n => ‖g n‖^2 * field (T Q J s F) n) ≤

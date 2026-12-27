@@ -170,7 +170,7 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 
 ### Large spectral subspace
 
-`OperatorPrice` bounds the operator on an arbitrary input by its second norm. `DoubleWeight` and `InverseImage` specialize to the third colour and the spectral preimage. `FiveFactors` places that preimage first in each block. `RemovedPrice` and `RemovedPart` prove `Sampling.lemma_11_2` for the large spectral subspace.
+`OperatorPrice` bounds the operator on an arbitrary input by its second norm. `DoubleWeight` and `InverseImage` specialize to the third colour and the spectral preimage. `FiveFactors` places that preimage first in each block. The original expansion is retained in `RemovedPrice`. `GradedPrice`, `GradedFactors` and `GradedCases` separate the two orders according to which terms contain a projected factor. `GradedBill`, `GradedSource` and `GradedVisible` track the gain from the spectral norm. `RemovedPrice` and `RemovedPart` prove `Sampling.lemma_11_2` for the large spectral subspace.
 
 ### End of §11
 
@@ -212,3 +212,7 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 
 * `PairCount` and `PrimeProducts` · `Sampling.prime_products` permits both a moving hyperbola and any subset of the short primes. `example_3000` is the case requiring a subdivision in the original range.
 * `DivisorWeights`, `WeightedPrimes` and `WeightedPairs` · `weighted_primes` and `weighted_900` give the weighted counting statement. `weighted_products` allows arbitrary complex weights subject to the divisor bound in the main term and the progression count simultaneously.
+
+### Extended three-colour range
+
+`Incidence.range_power` covers the full family of powers used for the truncation. `Sampling.removed_with_room` and `Three.available_room` give the stronger version of §11 used for the new threshold. `Descent.OriginalRegion.subset` checks the inclusion of the complete original hypothesis in the new one. `Descent.second_range` and `Descent.second_strict` give the projected open interval and a point outside the original union.

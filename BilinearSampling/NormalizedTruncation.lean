@@ -34,7 +34,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
   (ha : ∀ n ∈ s, ‖A n‖ ≤ 1) (hw : Normalized N J Q M Λ ρ s u A W)
-  (he : power N s (spike M u) ≤ (10 * Λ^14 / J^14)^2)
+  (he : power N s (spike M u) ≤ (10 * Λ^14 / J^2)^2)
 
 namespace Normalized
 
@@ -59,7 +59,7 @@ theorem small_sup (n : ℕ) : ‖kept J M u W n‖ ≤ Λ^6 / ρ := by
 
 include he
 
-theorem removed : power N s (adj J M u W - kept J M u W) ≤ Λ^42/J^26 := by
+theorem removed : power N s (adj J M u W - kept J M u W) ≤ Λ^42/J^2 := by
   have hp := hl.pos
   have hr := hw.pos
   have hj := h.jp
@@ -70,7 +70,7 @@ theorem removed : power N s (adj J M u W - kept J M u W) ≤ Λ^42/J^26 := by
       (show Λ^3/ρ ≤ Λ^3*J by rw [div_eq_mul_inv];exact mul_le_mul_of_nonneg_left (hw.inv_le h.j) (pow_nonneg hp.le 3))
       (by positivity) (pow_nonneg hp.le _)).trans_eq (by ring)
   calc
-    _ ≤ (Λ^6*J)^2 * (Λ^15/J^14)^2 := by
+    _ ≤ (Λ^6*J)^2 * (Λ^15/J^2)^2 := by
       have hb : 10*Λ^14 ≤ Λ^15 := hl.pay (by norm_num) _
       exact mul_le_mul (pow_le_pow_left₀ (by positivity) hc 2)
         (he.trans (pow_le_pow_left₀ (by positivity) (div_le_div_of_nonneg_right hb
@@ -82,7 +82,7 @@ theorem return_square :
     (ρ^2)^2 ≤ Λ^86*(sample M u (T Q J s (kept J M u W)) + 1/J^2) := by
   let G := kept J M u W
   let P := power N s G
-  let B := Λ^42/J^26
+  let B := Λ^42/J^2
   have hp := hl.pos
   have hj := h.jp
   have hb : 0 ≤ B := by unfold B; positivity

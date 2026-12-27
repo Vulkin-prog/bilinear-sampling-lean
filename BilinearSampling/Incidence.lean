@@ -72,22 +72,24 @@ theorem power_bound (h : GridRows.Range N J Q M) (d : Dyad N J X) (hl : Height N
           mul_le_mul_of_nonneg_left d.upper (sq_nonneg _)
         _ = _ := by ring
 
-theorem estimate (h : GridRows.Range N J Q M) (hq : J^1440 ≤ Q) (hm : Q/M ≤ J^3) :
-    (Q/M) * J * gain Q ≤ 1 / J^14 := by
+theorem estimate_power (e : ℕ) (h : GridRows.Range N J Q M) (hq : J^((e+4)*80) ≤ Q) (hm : Q/M ≤ J^3) :
+    (Q/M) * J * gain Q ≤ 1 / J^e := by
   have hj := h.jp
-  have hg : gain Q ≤ (J^18)⁻¹ := by
-    have hh := rpow_le_rpow_of_nonpos (show 0 < J^1440 by positivity) hq
+  have hg : gain Q ≤ (J^(e+4))⁻¹ := by
+    have hh := rpow_le_rpow_of_nonpos (show 0 < J^((e+4)*80) by positivity) hq
       (by norm_num : -(1/80:ℝ) ≤ 0)
-    rw [← rpow_natCast_mul hj.le, show (↑(1440:ℕ):ℝ)*(-(1/80:ℝ)) = -↑(18:ℕ) by norm_num,
+    rw [← rpow_natCast_mul hj.le, show (↑(((e+4)*80):ℕ):ℝ)*(-(1/80:ℝ)) = -↑((e+4):ℕ) by
+      push_cast; ring,
       rpow_neg hj.le,rpow_natCast] at hh
     exact hh
   have hx := gain_pos h.qp
   refine (mul_le_mul (mul_le_mul_of_nonneg_right hm hj.le) hg hx.le (by positivity)).trans_eq ?_
+  rw [pow_add J e 4]
   field_simp
 
-theorem range_bound (h : GridRows.Range N J Q M) (d : Dyad N J X) (hl : Height N L)
-    (hs : s ⊆ box X) (a : Choices Q) (hq : J^1440 ≤ Q) (hm : Q/M ≤ J^3) :
-    power N s (spike M a) ≤ (10 * L^14 / J^14)^2 := by
+theorem range_power (e : ℕ) (h : GridRows.Range N J Q M) (d : Dyad N J X) (hl : Height N L)
+    (hs : s ⊆ box X) (a : Choices Q) (hq : J^((e+4)*80) ≤ Q) (hm : Q/M ≤ J^3) :
+    power N s (spike M a) ≤ (10 * L^14 / J^e)^2 := by
   have hw := hl.pos
   have ht := gain_pos h.qp
   have hp := div_pos h.qp h.mp
@@ -95,7 +97,16 @@ theorem range_bound (h : GridRows.Range N J Q M) (d : Dyad N J X) (hl : Height N
   refine (power_bound h d hl hs a).trans (pow_le_pow_left₀ (by positivity) ?_ 2)
   calc
     _ = 10*L^14 * (Q/M*J*gain Q) := by ring
-    _ ≤ _ := (mul_le_mul_of_nonneg_left (estimate h hq hm) (by positivity)).trans_eq (by ring)
+    _ ≤ _ := (mul_le_mul_of_nonneg_left (estimate_power e h hq hm) (by positivity)).trans_eq (by ring)
+
+theorem estimate (h : GridRows.Range N J Q M) (hq : J^1440 ≤ Q) (hm : Q/M ≤ J^3) :
+    (Q/M) * J * gain Q ≤ 1 / J^14 :=
+  estimate_power 14 h hq hm
+
+theorem range_bound (h : GridRows.Range N J Q M) (d : Dyad N J X) (hl : Height N L)
+    (hs : s ⊆ box X) (a : Choices Q) (hq : J^1440 ≤ Q) (hm : Q/M ≤ J^3) :
+    power N s (spike M a) ≤ (10 * L^14 / J^14)^2 :=
+  range_power 14 h d hl hs a hq hm
 
 end Incidence
 

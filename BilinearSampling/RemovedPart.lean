@@ -34,7 +34,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable {b : ℕ → ℝ} {a e r : ℕ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
-    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hn : 10 ≤ N) (hb : Mixed.Trial s Y b)
 
 variable (hg : Part N J Q M Λ ρ s u Z G) (hd : Disjoint Y Z)
@@ -45,12 +45,13 @@ namespace Third
 variable (hc : Third N J Q M Λ ρ s u Y Z E F G A g B)
 include h hc
 
-include hs hi hl hh hq hn
+variable (hroom : Room J Q (Q/M) Λ ρ⁻¹)
+include hs hi hl hh hq hn hroom
 
 theorem removed_energy : power N s B ≤ Λ^148/J := by
   have ht := hl.pos
   have hj := h.jp
-  have he := hc.tested_power h hs hl hi hq hh hn
+  have he := hc.tested_power h hs hl hi hq hh hn hroom
   have hp := power_nn h.np.le s B
   rcases le_or_gt (power N s B) (1/J) with hz|hz
   · exact hz.trans (div_le_div_of_nonneg_right (one_le_pow₀ hl.one) hj.le)
@@ -69,16 +70,12 @@ theorem removed_energy : power N s B ≤ Λ^148/J := by
 theorem removed_sample : sample M u (T Q J s B) ≤ Λ^150/J^2 := by
   have ht := hl.pos
   have hj := h.jp
-  have hv := (hc.visible h hs hl).fixed_sample h hs hi hl hn u 5 8 48 hq (hc.price h hl)
-  have hb : Λ^(7+2*48)*(Q/M)/J^5 ≤ Λ^148/J^2 := by
-    have := div_pos h.qp h.mp
-    refine le_trans (b := Λ^148*J^3/J^5) ?_ (le_of_eq (by field_simp))
-    exact div_le_div_of_nonneg_right (mul_le_mul (hl.asc (by decide)) hh this.le
-      (by positivity)) (by positivity)
-  have hc' := hc.removed_energy h hs hl hi hq hh hn
-  have he : 177*Λ^148 ≤ Λ^150 := (hl.pay (by norm_num) 148).trans (hl.asc (by decide))
+  have hv := hc.graded_sample h hs hl hi hq hh hn hroom
+  have hc' := hc.removed_energy h hs hl hi hq hh hn hroom
+  have he : 178*Λ^148 ≤ Λ^150 := (hl.pay (by norm_num) 148).trans (hl.asc (by decide))
+  have hb := div_le_div_of_nonneg_right (hl.asc (by decide : 102 ≤ 148)) (sq_nonneg J)
   exact hv.trans ((add_le_add (mul_le_mul_of_nonneg_left hc' (by positivity :
-    0 ≤ 176/J)) hb).trans (le_trans (le_of_eq (by ring))
+    0 ≤ 177/J)) hb).trans (le_trans (le_of_eq (by ring))
       (div_le_div_of_nonneg_right he (sq_nonneg _))))
 
 end Third
@@ -91,7 +88,7 @@ open GridRows Spectrum Variation Three Expansion Sampling.Dual
 variable {N J Q M Λ ρ : ℝ} {F : ℕ → ℂ} {s : Finset ℕ}
     {u : Choices Q} {p : Colour.Painting 3}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hi : Interval s) (hl : Height N Λ)
-    (hn : 10 ≤ N) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hn : 10 ≤ N) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hp : Trio N J Q M Λ ρ s u F p)
 
 include h hp in
@@ -112,18 +109,28 @@ open GridRows Spectrum Variation Three Expansion Sampling.Dual
 variable {N J Q M Λ ρ : ℝ} {F : ℕ → ℂ} {s : Finset ℕ}
     {u : Choices Q} {p : Colour.Painting 3}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hi : Interval s) (hl : Height N Λ)
-    (hn : 10 ≤ N) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hn : 10 ≤ N) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hp : Trio N J Q M Λ ρ s u F p)
 
 include h hs hi hl hn hq hh hp in
-/-- Lemma 11.2. The large part is the actual orthogonal projection onto
+/-- The large part is the actual orthogonal projection onto
 the eigenspaces of absolute eigenvalue strictly greater than 1/J³. -/
-theorem lemma_11_2 :
+theorem removed_with_room (hr : Room J Q (Q/M) Λ ρ⁻¹) :
     let w := Three.double Q J s (p.part 0 F) (p.part 1 F)
     let G := Spectral.removed h s (p.group 2) w (p.part 2 F)
     power N s G ≤ Λ^148/J ∧ sample M u (T Q J s G) ≤ Λ^150/J^2 :=
-  ⟨(hp.spectral h).removed_energy h hs hl hi hq hh hn,
-    (hp.spectral h).removed_sample h hs hl hi hq hh hn⟩
+  ⟨(hp.spectral h).removed_energy h hs hl hi hq hh hn hr,
+    (hp.spectral h).removed_sample h hs hl hi hq hh hn hr⟩
+
+include h hs hi hl hn hh hp in
+/-- Lemma 11.2, with a sufficient level of 1216 in place of 1472
+without any further restriction on the normalization. -/
+theorem lemma_11_2 (hq : J^1216 ≤ Q) :
+    let w := Three.double Q J s (p.part 0 F) (p.part 1 F)
+    let G := Spectral.removed h s (p.group 2) w (p.part 2 F)
+    power N s G ≤ Λ^148/J ∧ sample M u (T Q J s G) ≤ Λ^150/J^2 :=
+  removed_with_room h hs hi hl hn
+    ((pow_le_pow_right₀ h.j (by decide : 1024 ≤ 1216)).trans hq) hh hp (Or.inl hq)
 
 end
 end

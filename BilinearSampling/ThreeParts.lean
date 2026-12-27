@@ -34,7 +34,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
   (ha : ∀ n ∈ s, ‖A n‖ ≤ 1) (hw : Normalized N J Q M Λ ρ s u A W)
-  (he : power N s (spike M u) ≤ (10 * Λ^14 / J^14)^2)
+  (he : power N s (spike M u) ≤ (10 * Λ^14 / J^2)^2)
 
 /-- Properties of each part actually used by the local and spectral tests. -/
 structure Part (N J Q M Λ ρ : ℝ) (s : Finset ℕ) (u : Choices Q) (Y : Set ℤ)

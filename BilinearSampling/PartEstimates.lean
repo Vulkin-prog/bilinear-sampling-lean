@@ -36,7 +36,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable {b : ℕ → ℝ} {a e r : ℕ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
-    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hn : 10 ≤ N) (hb : Mixed.Trial s Y b)
 
 namespace Part
@@ -92,7 +92,7 @@ include hi hq hh hn in
 theorem tested (hg : Lives Y G)
     (hv : Visible N J Q (.fixed k) s G C)
     (hc : 11*C + 6*J*√(power N s G) ≤ Λ^r*J^a)
-    (he : (e+3+2+2*a)*2^(k+3) ≤ 1472) :
+    (he : (e+3+2+2*a)*2^(k+3) ≤ 1024) :
     ‖dot N s F G‖^2 ≤ Λ^(51+2*r)*(power N s G/J+1/J^e) := by
   have hj := h.jp
   have hp := hl.pos

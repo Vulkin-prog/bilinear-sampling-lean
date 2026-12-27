@@ -34,7 +34,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable {b : ℕ → ℝ} {a e r : ℕ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
-    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hn : 10 ≤ N) (hb : Mixed.Trial s Y b)
 
 variable (hg : Part N J Q M Λ ρ s u Z G) (hd : Disjoint Y Z)
@@ -74,7 +74,7 @@ open GridRows Spectrum Variation Three Expansion Sampling.Dual
 theorem lemma_11_1 {N J Q M Λ ρ : ℝ} {F : ℕ → ℂ} {s : Finset ℕ}
     {u : Choices Q} {p : Colour.Painting 3} {i j : Fin 3}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hi : Interval s) (hl : Height N Λ)
-    (hn : 10 ≤ N) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hn : 10 ≤ N) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hp : Trio N J Q M Λ ρ s u F p) (hij : i ≠ j) :
     amount (Mixed.trim J (T Q J s (p.part i F))) (T Q J s (p.part j F)) ≤ Λ^474 / J^2 :=
   (hp.part i).two_images h hs hl hi hq hh hn (hp.part j) (groups_disjoint hp.toGood hij)

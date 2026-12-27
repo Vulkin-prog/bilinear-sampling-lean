@@ -34,7 +34,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable {b : ℕ → ℝ} {a e r : ℕ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
-    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hn : 10 ≤ N) (hb : Mixed.Trial s Y b)
 
 variable (hg : Part N J Q M Λ ρ s u Z G) (hd : Disjoint Y Z)
@@ -45,7 +45,8 @@ namespace Third
 variable (hc : Third N J Q M Λ ρ s u Y Z E F G A g B)
 include h hc
 
-include hs hl hi hq hh hn
+variable (hroom : Room J Q (Q/M) Λ ρ⁻¹)
+include hs hl hi hq hh hn hroom
 
 theorem rest_weight :
     ρ^2 * mean N s (fun n => square (A-B) n * lifted (double Q J s F G) n) ≤ Λ^490/J^2 := by
@@ -60,7 +61,7 @@ theorem rest_weight :
     rw [← add_mul,← mul_assoc]
     exact mul_le_mul_of_nonneg_right (sub_square _ _) (Mixed.lifted_nn h.qp.le (double_nn h s F G) n)
   have h1 := hc.last_weight h hs hl hi hq hh hn
-  have h2 := (hc.removed_weight h hs hl hi hq hh hn).trans
+  have h2 := (hc.removed_weight h hs hl hi hq hh hn hroom).trans
     (div_le_div_of_nonneg_right (hl.asc (by decide : 249 ≤ 489)) (sq_nonneg _))
   have hv := mul_le_mul_of_nonneg_left he (sq_nonneg ρ)
   rw [mul_left_comm,mul_add] at hv
@@ -81,7 +82,7 @@ theorem sixth :
   have h2 := (mul_le_mul_of_nonneg_left h1 (sq_nonneg ρ)).trans
     (mul_le_mul_of_nonneg_right hc.last.upper (by positivity))
   rw [← mul_div_assoc (ρ^2)]
-  refine (add_le_add h2 (div_le_div_of_nonneg_right (hc.rest_weight h hs hl hi hq hh hn) hj.le)).trans ?_
+  refine (add_le_add h2 (div_le_div_of_nonneg_right (hc.rest_weight h hs hl hi hq hh hn hroom) hj.le)).trans ?_
   rw [← mul_div_assoc,← pow_add,show Λ^490/J^2/J = Λ^490/J^3 by ring,← add_div]
   refine div_le_div_of_nonneg_right ?_ (pow_nonneg hj.le _)
   have he : (2:ℝ)*Λ^490 ≤ Λ^491 := hl.pay (by norm_num) _

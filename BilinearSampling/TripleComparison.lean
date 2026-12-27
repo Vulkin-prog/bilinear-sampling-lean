@@ -77,7 +77,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable {b : ℕ → ℝ} {a e r : ℕ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
-    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hn : 10 ≤ N) (hb : Mixed.Trial s Y b)
 
 variable (hg : Part N J Q M Λ ρ s u Z G) (hd : Disjoint Y Z)
@@ -91,7 +91,8 @@ include h hc
 
 open Mixed (traceMass)
 
-include hs hl hi hq hh hn
+variable (hroom : Room J Q (Q/M) Λ ρ⁻¹)
+include hs hl hi hq hh hn hroom
 
 theorem min_estimate :
     ρ^2 * traceMass (observed_min M u (T Q J s F) (T Q J s G) (T Q J s (A-B)))^3 ≤
@@ -107,7 +108,7 @@ theorem min_estimate :
     refine div_nonneg (sum_nonneg fun i _ => sum_nonneg fun y _ =>
       mul_nonneg (h.density_le i (u i) y).1 (zero_le_one.trans (Mixed.rate_one h.jp.le _ i)))
       (sq_nonneg _)
-  have he := hc.sixth h hs hl hi hq hh hn
+  have he := hc.sixth h hs hl hi hq hh hn hroom
   have hm := amount_nn (double_nn h s F G) (T Q J s (A-B))
   refine (mul_le_mul_of_nonneg_left (least_third h u _ _ _) (sq_nonneg ρ)).trans ?_
   rw [mul_left_comm,mul_left_comm (ρ^2)]

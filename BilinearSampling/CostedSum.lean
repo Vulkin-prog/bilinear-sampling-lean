@@ -34,13 +34,14 @@ def trim (U : Finset ℤ) (F : ℤ → ℂ) (n : ℤ) := if n ∈ U then F n els
 def feeAt (k : ℕ) (C : ℝ) (j : ℕ) := if j = k then C else 0
 
 /-- A finite expression on I. A comparison may use an arbitrary finite
-set K of orders. Only the costs at orders belonging to K enter the sum. -/
+set K of orders. Costs are normalized to two active columns. Each
+missing averaging variable saves a factor J in the change of measure. -/
 inductive Expression (N J Q : ℝ) (I : Finset ℤ) (K : Finset ℕ) :
     (ℤ → ℂ) → (ℕ → ℝ) → Prop
   | empty : Expression N J Q I K 0 0
   | term {k : ℕ} {X Y : Column} {U : Finset ℤ} {C : ℝ} (ξ : ℝ)
       (hk : k+3 ∈ K) (hU : Window N U) (hx : Admits N J Q k X) (hy : Admits N J Q k Y)
-      (hc : Price N X Y C) :
+      (hc : Price N X Y (C * J^(1-X.width) * J^(1-Y.width))) :
       Expression N J Q I K (trim U (Shift.product X Y ξ)) (feeAt (k+3) C)
   | add {F G : ℤ → ℂ} {u v : ℕ → ℝ} (hf : Expression N J Q I K F u)
       (hg : Expression N J Q I K G v) : Expression N J Q I K (F+G) (u+v)
@@ -56,7 +57,9 @@ theorem Expression.nonneg (h : Scales N J Q) (he : Expression N J Q I K F u)
   | term _ _ _ hx hy hc =>
     unfold feeAt
     split_ifs
-    · exact hc.nonneg h hx hy
+    · have hj := zero_lt_one.trans_le h.j
+      exact nonneg_of_mul_nonneg_left
+        (nonneg_of_mul_nonneg_left (hc.nonneg h hx hy) (by positivity)) (by positivity)
     · exact le_rfl
   | add _ _ h g => exact add_nonneg h g
   | scale _ _ ih => exact mul_nonneg (norm_nonneg _) ih

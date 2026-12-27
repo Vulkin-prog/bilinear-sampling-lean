@@ -1,12 +1,12 @@
 module
 
-public import BilinearSampling.FiveFactors
+public import BilinearSampling.GradedVisible
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # The sixth-order comparison for the large spectral subspace -/
+/-! # Bounds for the old expansion and the graded comparison for the large spectral subspace -/
 
 namespace Sampling
 open Finset Real
@@ -34,7 +34,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable {b : ℕ → ℝ} {a e r : ℕ}
     (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
-    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1472 ≤ Q) (hh : Q/M ≤ J^3)
+    (hf : Part N J Q M Λ ρ s u Y F) (hi : Interval s) (hq : J^1024 ≤ Q) (hh : Q/M ≤ J^3)
     (hn : 10 ≤ N) (hb : Mixed.Trial s Y b)
 
 variable (hg : Part N J Q M Λ ρ s u Z G) (hd : Disjoint Y Z)
@@ -88,13 +88,24 @@ theorem price : 11*(Λ^47*J^8) + 6*J*√(power N s B) ≤ Λ^48*J^8 := by
   linarith [mul_le_mul_of_nonneg_right hv (pow_nonneg hj.le 8)]
 
 include hi hq hh hn in
-theorem tested_power :
+theorem tested_power (hr : Room J Q (Q/M) Λ ρ⁻¹) :
     (power N s B)^2 ≤ Λ^147*(power N s B/J+1/J^2) := by
-  have he := hc.last.tested h hs hl hi hq hh hn hc.cut.image_lives
-    (hc.visible h hs hl) (r := 48) (a := 8) (e := 2) (hc.price h hl) (by decide)
-  rw [Mixed.dot_swap,Complex.norm_conj,hc.cut.orthogonal,Complex.norm_real,
-    Real.norm_eq_abs,sq_abs] at he
-  exact he
+  have ht := hl.pos
+  have hj := h.jp
+  have hg := power_nn h.np.le s B
+  have he := hc.last.cost B hc.cut.image_lives
+  rw [hc.cut.orthogonal,Complex.norm_real,Real.norm_eq_abs,sq_abs] at he
+  have hb : (178:ℝ) ≤ Λ^104 := (hl.pad (by norm_num)).trans
+    (le_self_pow₀ hl.one (by decide))
+  have hs' := hc.graded_sample h hs hl hi hq hh hn hr
+  rw [show Λ^147 = Λ^43 * Λ^104 by ring,mul_assoc]
+  refine he.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
+  rw [mul_add,mul_one_div]
+  refine (add_le_add hs' le_rfl).trans ?_
+  have h1 := mul_le_mul_of_nonneg_right hb (div_nonneg hg hj.le)
+  have h2 := div_le_div_of_nonneg_right (hl.asc (by decide : 102 ≤ 104)) (sq_nonneg J)
+  refine (le_of_eq (by ring : 177/J*power N s B + Λ^102/J^2 + power N s B/J =
+    178*(power N s B/J)+Λ^102/J^2)).trans (add_le_add h1 h2)
 
 end Third
 end Three

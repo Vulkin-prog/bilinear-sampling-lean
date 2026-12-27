@@ -71,6 +71,14 @@ theorem Ready.congr (hh : Ready N J Q t p f C) (he : f = g) (hc : C ≤ D) :
     · exact Or.inr ⟨Y,hy,⟨hne,a,b,ha,hb,hr.trans
         (mul_le_mul_of_nonneg_right hc (by positivity))⟩,hv⟩
 
+  | graded R =>
+    obtain ⟨hj,hh⟩ := hf.2
+    refine ⟨hj,?_⟩
+    rcases hh with ⟨X,hx,hb,he⟩|⟨hu,X,hx,hb,he⟩
+    · exact Or.inl ⟨X,hx,hb.mono (mul_le_mul_of_nonneg_right hc (by positivity)),he⟩
+    · exact Or.inr ⟨hu,X,hx,hb.mono (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hc (by positivity)) (by positivity)),he⟩
+
 theorem evaluate_sum (he : Displays t f ξ Z) (V : ℤ → ℂ)
     (hv : ∀ n, V n = (Q:ℂ)⁻¹ * ∑ q ∈ segment Q (2*Q), Z n q) :
     Evaluates t f ξ V := by

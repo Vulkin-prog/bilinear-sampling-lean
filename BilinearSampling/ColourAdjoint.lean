@@ -34,7 +34,7 @@ variable {ρ : ℝ} {i j : Fin 3}
 
 variable (h : GridRows.Range N J Q M) (hs : Span N s) (hl : Height N Λ)
   (ha : ∀ n ∈ s, ‖A n‖ ≤ 1) (hw : Normalized N J Q M Λ ρ s u A W)
-  (he : power N s (spike M u) ≤ (10 * Λ^14 / J^14)^2)
+  (he : power N s (spike M u) ≤ (10 * Λ^14 / J^2)^2)
 
 theorem part_three (hp : Colour.Good N p) (i : Fin 3) (g : ℕ → ℂ) (n : ℕ) :
     ‖p.part i g n‖ ≤ 6*‖g n‖ := by have := part_bound hp i n g; norm_num at this; exact this

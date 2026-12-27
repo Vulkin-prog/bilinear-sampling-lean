@@ -30,7 +30,7 @@ variable {N J Q M C R S P H D U₀ L Λ X : ℝ} {d k n l : ℕ}
     {F G A B f g : ℕ → ℂ} {s t : Finset ℕ}
     {V W : Rows Q} {u : Choices Q}
 
-def threshold (k : ℕ) : ℕ := if k = 2 then 224 else 1472
+def threshold (k : ℕ) : ℕ := if k = 2 then 224 else 1024
 
 def gamma (k : ℕ) : ℝ := if k = 2 then 1/3 else 1/7
 

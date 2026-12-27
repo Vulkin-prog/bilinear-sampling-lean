@@ -62,13 +62,17 @@ theorem Expression.cost_le (h : Scales N J Q) (hn : 10 ≤ N) (hi : Window N I)
   induction he with
   | empty => simp [center,sampled,coprimeSum,subtotal]
   | @term k X Y U C ξ hk hU hx hy hc =>
-    have ht := hc.nonneg h hx hy
+    have hh : J^(X.width+Y.width) * (C * J^(1-X.width) * J^(1-Y.width)) = J^2*C := by
+      have hw : X.width+Y.width+(1-X.width)+(1-Y.width) = 2 := by
+        have := hx.width
+        have := hy.width
+        omega
+      rw [← hw,pow_add,pow_add]
+      ring
     rw [center_trim,subtotal,sum_eq_single_of_mem _ hk]
     · rw [feeAt,ite_eq_left rfl,← mul_assoc]
-      exact (local_comparison hn h (intersect hi hU) hq hx hy hc M a ξ).trans
-        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hj (Nat.add_le_add hx.width hy.width))
-          (by positivity)) ht) (by positivity))
+      exact (local_comparison hn h (intersect hi hU) hq hx hy hc M a ξ).trans_eq
+        (by rw [mul_assoc (Shift.cost N*N),hh,← mul_assoc])
     · exact fun _ _ hl => by simp [feeAt,hl]
   | add _ _ h1 h2 =>
     rw [center_add]

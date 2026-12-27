@@ -88,6 +88,11 @@ theorem Fits.bar (h : Fits N J Q p F C) : Fits N J Q p (Expansion.bar F) C := by
   · obtain ⟨he,hf⟩ := h.2
     exact ⟨he.mirror hu,hf.imp (Represents.mirror hs) (Represents.mirror ht)⟩
 
+  · have hu' : ∀ X c, Relative N J X c → Relative N J (mirror X) c :=
+      fun X _ he => hs X _ he
+    obtain ⟨hj,hh⟩ := h.2
+    exact ⟨hj,hh.imp (Represents.mirror hu') (And.imp_right (Represents.mirror hu'))⟩
+
 end Expansion
 
 end

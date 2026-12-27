@@ -12,6 +12,8 @@ All 21 numbered statements of the paper are proved, including Theorems 1.1 and 1
 
 `Sampling.additive` proves the two-colour additive sampling bound of §9 for every interval of diameter at most N, independently of its position. `Sampling.additive_three` proves the three-colour estimate of §11 for all supports in the indicated dyad. `Sampling.theorem_1_2` transfers both estimates to the maximal character discrepancy, including a separate choice of interval for each observation.
 
+The second range of Theorem 1.1 and Corollary 1.3 extends to 0 < 2θ < β and 1024β + 1021θ < 3/2. For every 0 < θ < 1/2046, this allows some β below 3θ. See [the verified region](BilinearSampling/AdmissibleExponents.lean) and [the comparison of orders five and six](docs/changes.md#the-three-colour-level).
+
 [Lemma 5.1](BilinearSampling/ReciprocalInterval.lean) is verified by an elementary argument based on simultaneous dilations and embedding an interval in two cyclic groups. The estimate holds uniformly for all orders k ≥ 2.
 
 In Lemma 12.1 the error factor J² can be replaced by `2 J (1 + 2 log J)`. Lemma 14.1 extends to arbitrary complex weights on the conductor. The projection in §12 now has an error controlled by the full row energy, with no row supremum.
