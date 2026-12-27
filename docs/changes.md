@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 and Lemmas 12.1 and 14.1 are proved. Six of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 and Lemmas 11.1, 12.1 and 14.1 are proved. Five of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -289,3 +289,7 @@ This obtains (targetS) directly, without a square root of the original sample en
 ### §10. Weighted form of Lemma 10.2
 
 The statement `Three.Part.local_weight` accepts every bounded nonnegative function vanishing on the first colour inside the given interval. Taking the square of the norm recovers Lemma 10.2. The projection in the test costs at most J times a subpower factor by Cauchy applied to the weighted first norm on the full array. The test only uses the values of the weight on the interval.
+
+### §11. Lemma 11.1
+
+The damped fourth moment estimate holds for every ordered pair of distinct colours. The same row cap bounds the projection by the normalized first norm and avoids the larger supremum price. The order-four error is taken with the full price J⁶ for the square, giving more than the J^(−4) needed here. The kernel estimates and the construction of the three parts impose their own scales.

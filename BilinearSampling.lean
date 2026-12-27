@@ -77,3 +77,8 @@ public import BilinearSampling.TrialBounds
 public import BilinearSampling.TrialPrice
 public import BilinearSampling.TrialClosure
 public import BilinearSampling.LocalVariance
+public import BilinearSampling.OffColour
+public import BilinearSampling.FourthBudget
+public import BilinearSampling.FourthTest
+public import BilinearSampling.FourthPrice
+public import BilinearSampling.TwoImages
