@@ -87,3 +87,9 @@ public import BilinearSampling.SpectralSplit
 public import BilinearSampling.SpectralWindow
 public import BilinearSampling.WindowOperator
 public import BilinearSampling.WindowSplit
+public import BilinearSampling.OperatorPrice
+public import BilinearSampling.DoubleWeight
+public import BilinearSampling.InverseImage
+public import BilinearSampling.FiveFactors
+public import BilinearSampling.RemovedPrice
+public import BilinearSampling.RemovedPart

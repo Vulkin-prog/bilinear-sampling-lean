@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 and Lemmas 11.1, 12.1 and 14.1 are proved. Five of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 both lemmas in §11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -297,3 +297,11 @@ The damped fourth moment estimate holds for every ordered pair of distinct colou
 ### Spectral cut in §11
 
 The cut uses the eigenvalues of the self-adjoint operator restricted to the intersection of the third colour with the interval. Equality at the threshold 1/J³ belongs to the small subspace. The large subspace supplies a preimage by division by the nonzero eigenvalues. The norm, inner product and orthogonality equalities are transferred back to the sequences with the factor 1/N. The construction includes an empty intersection with the third colour.
+
+### §11. Improvement of (Ksup)
+
+Write C for the supremum of the row weight. The leading term squared is bounded pointwise by twice C² times the local variance of g. For the projection the squared normalized first norm of the weighted array is at most 4 C² times the full energy of Tg. Applying the global energy estimate before summing the projection coefficients gives
+
+    |Kg(n)|² ≤ 2048 overhead(N)² C² J ‖g‖₂².
+
+For the product of the first two images, C is at most J² up to subpower factors. The operator bound is therefore J^(5/2) instead of J⁴. The large spectral component has supremum bounded by J^(11/2) instead of J⁷. The present sixth-order comparison continues to use the price J⁸ per block. The local improvements alone do not lower its threshold.

@@ -15,7 +15,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Both lemmas proved |
 | 9 | The second comparison | `lem:cost` | Lemma and two-colour estimate proved |
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Both lemmas proved |
-| 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Lemma 11.1 proved |
+| 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Both lemmas proved |
 | 12 | Returning to Dirichlet characters | `lem:short` | Lemma and projection proved, interval step pending |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Open |
 | 14 | Passing to every smaller modulus | `lem:lift` | Lemma proved, descent pending |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 and Lemmas 11.1, 12.1 and 14.1 are proved. Five of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8, Lemma 9.1, both lemmas in §10 both lemmas in §11 and Lemmas 12.1 and 14.1 are proved. Four of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -167,3 +167,7 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 ### Spectral construction
 
 `SpectralCoordinates` and `SpectralSplit` give the orthogonal spectral cut and the inverse on the large subspace of a finite-dimensional Hermitian operator. `SpectralWindow` identifies supported sequences with their restriction to the chosen colour. `WindowOperator` identifies the operator and proves its symmetry. `WindowSplit` proves (large) for the actual spectral projection in §11.
+
+### Large spectral subspace
+
+`OperatorPrice` bounds the operator on an arbitrary input by its second norm. `DoubleWeight` and `InverseImage` specialize to the third colour and the spectral preimage. `FiveFactors` places that preimage first in each block. `RemovedPrice` and `RemovedPart` prove `Sampling.lemma_11_2` for the large spectral subspace.
