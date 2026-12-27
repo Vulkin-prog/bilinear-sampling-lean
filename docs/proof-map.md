@@ -16,7 +16,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 9 | The second comparison | `lem:cost` | Open |
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Open |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
-| 12 | Returning to Dirichlet characters | `lem:short` | Lemma proved, final projection pending |
+| 12 | Returning to Dirichlet characters | `lem:short` | Lemma and projection proved, interval step pending |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Open |
 | 14 | Passing to every smaller modulus | `lem:lift` | Lemma proved, descent pending |
 
@@ -27,6 +27,8 @@ An open section may contain checked intermediate results. Its full statement is 
 * §§4, 7 and 8 · `kernel_pairing` through `norm_variation` include adjoints, removal of diagonal terms and the algebra of the penalty. Existence of the minimizer and uniform estimates are separate questions.
 * §§8–11 · `absorb_sqrt` through `different_slopes` include some scalar inequalities, a kernel restriction and identities for the directions. The moment estimates remain open.
 * §§1 and 14 · `full_length_range` through `splitting_example` verify power comparisons and sample parameters. They do not prove the passage to small moduli or either distribution theorem.
+
+[Hexagon v1](https://hexagonmath.org/2612.08650v1) has the same article text as the archived GitHub copy after removing its cover information and whitespace.
 
 ## Lemma 14.1
 
@@ -40,3 +42,11 @@ An open section may contain checked intermediate results. Its full statement is 
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
 Lemmas 12.1 and 14.1 are proved. Nineteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+
+## §12. Removing the small denominators
+
+* [UnitProjection.lean](../BilinearSampling/UnitProjection.lean) · `remove_rows` works for every finite sum of pullbacks from small divisors of the modulus.
+* [RowDiscrepancy.lean](../BilinearSampling/RowDiscrepancy.lean) · `discrepancy_inverse` identifies the evaluation at a/m. The other short indices give zero by `discrepancy_nonunit`.
+* [ShortCount.lean](../BilinearSampling/ShortCount.lean) and [ProjectionEnergy.lean](../BilinearSampling/ProjectionEnergy.lean) · the count by conductor, inversion and Bessel on the units.
+* [LowSamples.lean](../BilinearSampling/LowSamples.lean) · `low_relative`, `low_scaled` and `low_four` compare the sampled low projection with the uniform energy of the entire row.
+* [ProjectionTransfer.lean](../BilinearSampling/ProjectionTransfer.lean) · `Centered.transfer` bounds the mean square of the discrepancy in one class using any row with the same high-conductor projection. The global and sampled estimates for the particular additive row are separate tasks.

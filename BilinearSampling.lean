@@ -9,3 +9,9 @@ public import BilinearSampling.ShortCharacters
 public import BilinearSampling.SamplingGram
 public import BilinearSampling.SamplingPrice
 public import BilinearSampling.InverseWave
+public import BilinearSampling.UnitProjection
+public import BilinearSampling.RowDiscrepancy
+public import BilinearSampling.ShortCount
+public import BilinearSampling.ProjectionEnergy
+public import BilinearSampling.LowSamples
+public import BilinearSampling.ProjectionTransfer

@@ -1,6 +1,6 @@
 # Bilinear sums in arbitrary residue classes beyond the square-root level
 
-[Zenodo v1](https://doi.org/10.5281/zenodo.25668080) · [Published TeX sources](https://github.com/Vulkin-prog/liouville-chowla-c0/blob/d5f127450a43ca814b7a0ffdbad072c9989d72ce/publications/sources/sampling-sources.zip)
+[Zenodo v1](https://doi.org/10.5281/zenodo.25668080) · [Hexagon v1](https://hexagonmath.org/2612.08650v1) · [Published TeX sources](https://github.com/Vulkin-prog/liouville-chowla-c0/blob/d5f127450a43ca814b7a0ffdbad072c9989d72ce/publications/sources/sampling-sources.zip)
 
 PDF SHA-256 · `a6e0041a2513ba544683a2f300fd3d464404d04e74d3dd0069ed71752d0e1288`
 
@@ -10,7 +10,7 @@ The main targets are the prime estimate of level 1/2 + 1/900, the maximal mean s
 
 Lemmas 12.1 and 14.1 are proved. Nineteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2. No Palomar submission has been made for this work.
 
-In Lemma 12.1 the error factor J² can be replaced by `2 J (1 + 2 log J)`. Lemma 14.1 extends to arbitrary complex weights on the conductor.
+In Lemma 12.1 the error factor J² can be replaced by `2 J (1 + 2 log J)`. Lemma 14.1 extends to arbitrary complex weights on the conductor. The projection in §12 now has an error controlled by the full row energy, with no row supremum.
 
 [Proof map](docs/proof-map.md) · [Changes and limitations](docs/changes.md) · [Credits and licensing](NOTICE)
 

@@ -43,3 +43,25 @@ Each class may be chosen separately for its modulus. In Theorem 1.2 the subinter
 The author's [Lean 4.35.0 checks](https://github.com/Vulkin-prog/liouville-chowla-c0/blob/d5f127450a43ca814b7a0ffdbad072c9989d72ce/recherche/sampling/Sampling.lean) are now compiled as an exposed module under Lean 4.37.1. All 32 declarations were checked individually for axioms. The verification commands have been separated from the library. There is no change to the original proofs or their hypotheses.
 
 The port leaves the published claims unchanged. No revised manuscript is hosted here.
+
+## §12. Transfer with an energy bound
+
+Write B for the mean of |V|² over all classes of a row and D for the
+conductor cutoff. For any one short interval (M,2M] with M > 0 and
+any target unit the sampled mean square of the low projection is at most
+
+    (1 + τ(q) cost(D) L(q,D) q / (M φ(q))) B,
+
+where L(q,D) is the number of characters of conductor at most D and
+cost(D) = 2D(1+2 log D) for D ≥ 1. In fact L(q,D) is at most the sum
+of φ(d) over d dividing q with d ≤ D, hence at most D².
+Apply Cauchy to the sum of absolute coefficients in the error term of
+Lemma 12.1, then use Bessel on the units in both terms. The inclusion
+of the units among all classes gives the factor q/φ(q).
+
+This replaces the absolute error O(τ(q) J⁶/M) in the paper with a
+multiple of B, even when the entries are unbounded. For M ≥ D⁴ one
+can take (1 + 4τ(q)²) B for the whole estimate. More generally the
+constant is 1 + Cτ(q)² if cost(D) D² ≤ CM. In the rest of the
+argument one still needs the two separate additive estimates. This
+improvement alone gives no new distribution exponent.
