@@ -277,3 +277,11 @@ The proof of `Regularization.Split.minimizer_comparison` charges a block of the 
 ### §9. Cost of the second test
 
 The proof of Lemma 9.1 only requires the second norm of f to be bounded by a subpower factor times J, instead of the square root of J. It uses the two shifted copies of F in the first two positions whenever their slopes differ, even if the remaining slope coincides with one of them. The estimates for the two orders give J² J²⁰ Q^(−1/8) and J² J⁶ Q^(−1/16). Both are at most J^(−6) for Q ≥ J²²⁴.
+
+### Two-colour sampling
+
+The proof takes the disk radius Λ³, which is uniform over bounded inputs. For arrays V and Z approximating W on the sample, let c be the disk truncation of V and assume W lies in the disk. Polarization and contraction give
+
+    Eν |W|² ≤ 4 |Eν Z conj(c)| + 6 Eν |Z−W|² + 4 Eν |V−W|².
+
+This obtains (targetS) directly, without a square root of the original sample energy on the right. Multiplying the mixed moment by J² before closing the inequalities gives the explicit loss in `Sampling.additive`. No restriction on the location of the interval is needed for this part. The three-colour incidence bound has a separate dyadic hypothesis.

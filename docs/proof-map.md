@@ -13,7 +13,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Proved |
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Both statements proved |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Both lemmas proved |
-| 9 | The second comparison | `lem:cost` | Lemma 9.1 proved |
+| 9 | The second comparison | `lem:cost` | Lemma and two-colour estimate proved |
 | 10 | Observing one colour from the other two | `lem:incidence`, `lem:local` | Lemma 10.1 proved |
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Open |
 | 12 | Returning to Dirichlet characters | `lem:short` | Lemma and projection proved, interval step pending |
@@ -25,7 +25,7 @@ An open section may contain checked intermediate results. Its full statement is 
 [Seed.lean](../BilinearSampling/Seed.lean) keeps the original namespace `Sampling`.
 
 * §§4, 7 and 8 · `kernel_pairing` through `norm_variation` include adjoints, removal of diagonal terms and the algebra of the penalty. Existence of the minimizer and uniform estimates are separate questions.
-* §§8–11 · `absorb_sqrt` through `different_slopes` include some scalar inequalities, a kernel restriction and identities for the directions. The moment estimates remain open.
+* §§8–11 · `absorb_sqrt` through `different_slopes` include some scalar inequalities, a kernel restriction and identities for the directions. The full two-colour bound is now proved below.
 * §§1 and 14 · `full_length_range` through `splitting_example` verify power comparisons and sample parameters. They do not prove the passage to small moduli or either distribution theorem.
 
 [Hexagon v1](https://hexagonmath.org/2612.08650v1) has the same article text as the archived GitHub copy after removing its cover information and whitespace.
@@ -147,3 +147,9 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 ### Lemma 9.1
 
 `PairedSlopes` handles coincident and distinct shifts and the terms with at least one phase. `CapMass` and `MixedPrice` check the projection and the exact masked product identity. `Sampling.lemma_9_1` in `MixedExpansion` gives the squared expansion of the second test. `Mixed.test_sample` applies the repeated-shift estimate for Q ≥ J²²⁴.
+
+### End of §9
+
+* `DiskProjection` and `Pullback` implement the disk projection and the exact adjoint identity. `RowCharge` controls the inverse weight on the sample.
+* `PullControl`, `ProbeWeight` and `ProbeTarget` give the adjoint bounds, the lower bound for the weighted product and the return to the original sample.
+* `FourthScale`, `FourthClosure`, `RescaledTest` and `TwoColours` prove the estimate (additive) as `Sampling.additive`. The bound is Λ⁸⁸ (H/J²)^(1/3), with Λ chosen by `Height.absorb`.

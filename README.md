@@ -10,6 +10,8 @@ The main targets are the prime estimate of level 1/2 + 1/900, the maximal mean s
 
 Both lemmas in §4, Lemma 5.1, all three statements of §6, both statements in §7, both lemmas in §8 and Lemmas 9.1, 10.1, 12.1 and 14.1 are proved. Seven of the 21 numbered statements remain open, including Theorems 1.1 and 1.2. No Palomar submission has been made for this work.
 
+`Sampling.additive` proves the two-colour additive sampling bound of §9 for every interval of diameter at most N, independently of its position. The passage to the maximal character discrepancy is still in progress.
+
 [Lemma 5.1](BilinearSampling/ReciprocalInterval.lean) is verified by an elementary argument based on simultaneous dilations and embedding an interval in two cyclic groups. The estimate holds uniformly for all orders k ≥ 2.
 
 In Lemma 12.1 the error factor J² can be replaced by `2 J (1 + 2 log J)`. Lemma 14.1 extends to arbitrary complex weights on the conductor. The projection in §12 now has an error controlled by the full row energy, with no row supremum.

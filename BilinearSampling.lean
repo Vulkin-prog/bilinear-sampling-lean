@@ -56,3 +56,13 @@ public import BilinearSampling.PairedSlopes
 public import BilinearSampling.CapMass
 public import BilinearSampling.MixedPrice
 public import BilinearSampling.MixedExpansion
+public import BilinearSampling.DiskProjection
+public import BilinearSampling.Pullback
+public import BilinearSampling.RowCharge
+public import BilinearSampling.PullControl
+public import BilinearSampling.ProbeWeight
+public import BilinearSampling.ProbeTarget
+public import BilinearSampling.FourthScale
+public import BilinearSampling.FourthClosure
+public import BilinearSampling.RescaledTest
+public import BilinearSampling.TwoColours
