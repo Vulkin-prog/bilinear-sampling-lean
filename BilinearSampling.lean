@@ -15,3 +15,14 @@ public import BilinearSampling.ShortCount
 public import BilinearSampling.ProjectionEnergy
 public import BilinearSampling.LowSamples
 public import BilinearSampling.ProjectionTransfer
+public import BilinearSampling.CubeMean
+public import BilinearSampling.CubeDerivatives
+public import BilinearSampling.CubeNorm
+public import BilinearSampling.CubeTransport
+public import BilinearSampling.CubeFunctor
+public import BilinearSampling.PolePolynomial
+public import BilinearSampling.CubeCollision
+public import BilinearSampling.ReciprocalPhase
+public import BilinearSampling.CubeScalar
+public import BilinearSampling.ReciprocalProduct
+public import BilinearSampling.SimplePrimes

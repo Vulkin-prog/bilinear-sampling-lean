@@ -65,3 +65,28 @@ can take (1 + 4τ(q)²) B for the whole estimate. More generally the
 constant is 1 + Cτ(q)² if cost(D) D² ≤ CM. In the rest of the
 argument one still needs the two separate additive estimates. This
 improvement alone gives no new distribution exponent.
+
+## §5. An elementary estimate for the complete cube
+
+Keep all k steps and the base point in the complete average. Over a
+finite field of size p, simultaneous dilation of the variables identifies
+all the moments with nonzero numerator. The moments are nonnegative for
+k ≥ 1. Inserting the zero numerator and averaging all p numerators therefore
+costs at most p/(p−1). Additive orthogonality leaves just the zeros of
+
+    ∑ω (−1)^|ω| / (x + ω·u),
+
+with poles excluded. If no nonempty subset of the steps sums to zero,
+clearing denominators gives a polynomial nonzero at x = 0. Its degree
+is at most 2ᵏ−1. For a fixed nonempty subset the exceptional proportion
+of steps is exactly 1/p, since any one of its coordinates is free.
+Counting the roots and summing the exceptional proportions gives an
+upper bound 2^(k+2)/p for the original complete moment. No restriction
+on the characteristic is needed. The bound also holds when p is small.
+
+Moments multiply under the Chinese remainder isomorphism. The factors
+of an injective additive character are still injective. For a numerator
+b and modulus q, retain each p ∥ q with p not dividing b, and use the
+unit bound for the rest. The result is at most τ(q)^(k+2)/d, where d is
+the product of those retained primes. This estimates the full cube and
+does not assert square-root cancellation in each slice with steps fixed.

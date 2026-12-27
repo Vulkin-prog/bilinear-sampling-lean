@@ -1,7 +1,7 @@
 Bilinear sums in arbitrary residue classes beyond the square-root level
 Brice Pouly. Original paper, version 1 (CC BY 4.0)
 https://doi.org/10.5281/zenodo.25668080
-Hexagon identifier reported by the author · 2612.08650v1
+https://hexagonmath.org/2612.08650v1
 
 New Lean code is licensed under Apache-2.0.
 The formalization was prepared with substantial assistance from OpenAI Codex (GPT-6).
@@ -19,3 +19,21 @@ The diagnostic commands are kept outside the proof library.
 Targeted imports from Brice Pouly’s PrimeVariance (Apache-2.0).
 https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce
 Original notices and attributions are preserved in that dependency.
+
+BilinearSampling/CubeMean.lean, CubeDerivatives.lean, CubeNorm.lean and
+CubeTransport.lean are adapted from OpenAI's Quasipolynomial Bounds for
+Arithmetic Progressions, Apache License 2.0.
+https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Progressions
+Through Vlado Vojdanovski’s ordinary-chowla port and the revision used
+in Brice Pouly’s formalization of the corrected Elliott conjecture.
+https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d
+https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785/OAI/Combinatorics/Progressions
+This selection of the last revision uses the following source files.
+  Estimates/ComplexFiniteMeans.lean        lines 20–58 and 277–307
+  Estimates/CorrelationDerivative.lean     lines 16–237 and 492–585
+  Estimates/BooleanCubeProduct.lean        lines 13–268, 295–315, 386–390 and 557–561
+  Geometry/SupportedCubeEquivTransport.lean lines 13–226, 259–340 and 485–492
+Imports, section wrappers and namespaces have been adapted for this
+library and Lean 4.37.1. The proof bodies are retained. The Apache
+license text is in LICENSE. No dependency on an inverse theorem for
+Gowers norms is needed.

@@ -9,7 +9,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 2 | Comparison with dispersion estimates | Supporting argument | Open |
 | 3 | Why a second average is needed | Supporting argument | Open |
 | 4 | Two measures on the array | `lem:basic`, `lem:point` | Open |
-| 5 | A reciprocal phase on an interval | `lem:inverse` | Open |
+| 5 | A reciprocal phase on an interval | `lem:inverse` | Complete periods proved, interval transport pending |
 | 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Open |
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Open |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Open |
@@ -50,3 +50,11 @@ Lemmas 12.1 and 14.1 are proved. Nineteen of the 21 numbered statements remain o
 * [ShortCount.lean](../BilinearSampling/ShortCount.lean) and [ProjectionEnergy.lean](../BilinearSampling/ProjectionEnergy.lean) · the count by conductor, inversion and Bessel on the units.
 * [LowSamples.lean](../BilinearSampling/LowSamples.lean) · `low_relative`, `low_scaled` and `low_four` compare the sampled low projection with the uniform energy of the entire row.
 * [ProjectionTransfer.lean](../BilinearSampling/ProjectionTransfer.lean) · `Centered.transfer` bounds the mean square of the discrepancy in one class using any row with the same high-conductor projection. The global and sampled estimates for the particular additive row are separate tasks.
+
+## §5. Complete reciprocal phases
+
+* [CubeMean](../BilinearSampling/CubeMean.lean), [CubeDerivatives](../BilinearSampling/CubeDerivatives.lean), [CubeNorm](../BilinearSampling/CubeNorm.lean) and [CubeTransport](../BilinearSampling/CubeTransport.lean) · finite uniformity moments and interval embeddings, adapted from the sources in [NOTICE](../NOTICE). The order is literal. For example, `gowersMoment 3` is the eighth power of the usual U³ norm.
+* [CubeFunctor](../BilinearSampling/CubeFunctor.lean) · moments commute with surjective pullback and multiply on direct products.
+* [PolePolynomial](../BilinearSampling/PolePolynomial.lean) and [CubeCollision](../BilinearSampling/CubeCollision.lean) · the numerator is nonzero if just the base pole is isolated. The average proportion of roots away from poles is bounded by 2·2ᵏ divided by the field size.
+* [ReciprocalPhase](../BilinearSampling/ReciprocalPhase.lean) and [CubeScalar](../BilinearSampling/CubeScalar.lean) · complete moments over a finite field are equal for all nonzero numerators, so orthogonality and the root count suffice.
+* [ReciprocalProduct](../BilinearSampling/ReciprocalProduct.lean) and [SimplePrimes](../BilinearSampling/SimplePrimes.lean) · `Sampling.Poles.composite_bound` gives the saving in the complete moment at every positive order.
