@@ -5,7 +5,7 @@ An open section may contain checked intermediate results. Its full statement is 
 
 | Section | Subject | Article labels | Status |
 | --- | --- | --- | --- |
-| 1 | How many of the sampled progressions can have a large error? | `th:primes`, `th:main`, `cor:bilinear` | Theorem 1.2 proved |
+| 1 | How many of the sampled progressions can have a large error? | `th:primes`, `th:main`, `cor:bilinear` | Theorem 1.2 and Corollary 1.3 proved |
 | 2 | Comparison with dispersion estimates | Supporting argument | Open |
 | 3 | Why a second average is needed | Supporting argument | Open |
 | 4 | Two measures on the array | `lem:basic`, `lem:point` | Proved |
@@ -18,7 +18,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 11 | A sixth moment from a spectral projection | `lem:four`, `lem:removed` | Both lemmas proved |
 | 12 | Returning to Dirichlet characters | `lem:short` | Proved including the interval maximum |
 | 13 | Reducing the conductor cutoff | `prop:reduce` | Proved for logarithmic and principal cutoffs |
-| 14 | Passing to every smaller modulus | `lem:lift` | Lifting and descent proved, applications pending |
+| 14 | Passing to every smaller modulus | `lem:lift` | Lifting, descent and Corollary 1.3 proved |
 
 ## Preliminary verifications
 
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Theorem 1.2 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 and Corollary 1.3 remain open, leaving 19 of the 21 numbered statements proved.
+Theorem 1.2, Corollary 1.3 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 remains open, leaving 20 of the 21 numbered statements proved.
 
 ## §12. Removing the small denominators
 
@@ -198,3 +198,6 @@ The statement is `Sampling.proposition_7_2` in `FirstComparison`. It applies to 
 * `ClassLifts`, `LiftedRows`, `AbsoluteRow` · the absolute row sum is bounded without a totient loss, and the masked square is controlled by the maximal square at the multiple.
 * `LogPrimes`, `LostTerms`, `PrimeTransfer` · the excluded terms are charged by the logarithms of the prime divisors of mn, at fixed maximizing class. The auxiliary primes are supplied by Mathlib's prime number theorem for the Chebyshev function.
 * `SingleDyad`, `InitialEnergy` · `Descent.descend` controls the entire initial segment by a single high dyad. The logarithm of each prime divisor pays for its multiplicity in the lift.
+
+* `AuxiliaryLoss`, `InitialBound`, `BilinearForm`, `BilinearCauchy` and `DyadTransfer` · the two Cauchy inequalities use the actual weights at each q and a. The general estimate applies whenever one admissible subdivision is available above the initial segment.
+* `AdmissibleExponents`, `IntegerPieces`, `PlanRealization`, `PowerLengths` and `BilinearCorollary` · `Sampling.corollary_1_3` covers both regions and both cutoffs, with real exponents and the requested log X saving.

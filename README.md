@@ -8,7 +8,7 @@ PDF SHA-256 · `a6e0041a2513ba544683a2f300fd3d464404d04e74d3dd0069ed71752d0e1288
 
 The main targets are the prime estimate of level 1/2 + 1/900, the maximal mean square for arbitrary long coefficients with a conductor cutoff, and descent to all smaller moduli.
 
-Theorem 1.2 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 and Corollary 1.3 remain open, leaving 19 of the 21 numbered statements proved. No Palomar submission has been made for this work.
+Theorem 1.2, Corollary 1.3 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 remains open, leaving 20 of the 21 numbered statements proved. No Palomar submission has been made for this work.
 
 `Sampling.additive` proves the two-colour additive sampling bound of §9 for every interval of diameter at most N, independently of its position. `Sampling.additive_three` proves the three-colour estimate of §11 for all supports in the indicated dyad. `Sampling.theorem_1_2` transfers both estimates to the maximal character discrepancy, including a separate choice of interval for each observation.
 

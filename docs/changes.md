@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Theorem 1.2 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 and Corollary 1.3 remain open, leaving 19 of the 21 numbered statements proved.
+Theorem 1.2, Corollary 1.3 and all 18 numbered statements in §§4–14 are proved. Theorem 1.1 remains open, leaving 20 of the 21 numbered statements proved.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -353,3 +353,7 @@ For each q ≤ Y take R = Q/q and weight the primes R < p ≤ 2R by log p. This 
 A term excluded because p divides mn is charged at most log(mn) in total. For the lifted part, all representations of l by qp carry total weight at most log l by precisely the same argument. The only prime-counting input is the lower bound on the Chebyshev sum. A pointwise estimate U ≤ 4D² sup |A| follows by complete periods on the long variable for q ≤ N. Vanishing on nonunits cancels the totient in the sum of absolute values.
 
 This removes the second application of Proposition 13.1 and the dyadic subdivision of the initial segment. It also avoids estimating the number of large prime factors separately at each scale.
+
+### Corollary 1.3
+
+Cauchy in m followed by Cauchy in q with reciprocal weight 1/q suffices on the full initial segment. The only sums left in the latter inequality are the harmonic series and the harmonic energy just estimated. To realize the exponents we choose two strictly interior values j₀ < j and round up X^(β−θ′−j). For sufficiently large X the rounded value is bounded by X^(β−θ′−j₀), so all comparisons of powers are exact. The proof covers all real divisor exponents with one integer rounding, and gives a threshold for C independent of β and θ.

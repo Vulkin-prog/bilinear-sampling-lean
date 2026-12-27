@@ -132,3 +132,13 @@ public import BilinearSampling.LostTerms
 public import BilinearSampling.PrimeTransfer
 public import BilinearSampling.SingleDyad
 public import BilinearSampling.InitialEnergy
+public import BilinearSampling.AuxiliaryLoss
+public import BilinearSampling.InitialBound
+public import BilinearSampling.BilinearForm
+public import BilinearSampling.BilinearCauchy
+public import BilinearSampling.DyadTransfer
+public import BilinearSampling.AdmissibleExponents
+public import BilinearSampling.IntegerPieces
+public import BilinearSampling.PlanRealization
+public import BilinearSampling.PowerLengths
+public import BilinearSampling.BilinearCorollary
