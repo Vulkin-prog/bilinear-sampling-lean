@@ -41,3 +41,4 @@ public import BilinearSampling.HarmonicSieve
 public import BilinearSampling.CenteredBands
 public import BilinearSampling.ArrayLemma
 public import BilinearSampling.MeanSpread
+public import BilinearSampling.ArrayComparison

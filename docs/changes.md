@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Lemmas 4.1, 4.2, 5.1, 6.1, 12.1 and 14.1 are proved. Fifteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Lemmas 4.1, 4.2, 5.1, 6.1, 12.1 and 14.1 and Corollary 6.2 are proved. Fourteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -207,3 +207,16 @@ absolute values inside the average. For the pointwise variance one
 factor of the common overhead suffices. For its mean the bound is
 356/J times the original power. This last estimate has an absolute
 constant because the global estimate does.
+
+## §6. Linear combinations and repeated periods
+
+Corollary 6.2 works for any finite set of orders at least 3. There
+is no constant depending on the cardinality of that set. On the right
+hand side the term from the full array costs at most 176/J times the
+power of the input. The subpower factor is confined to the error
+from sampling the shifted products.
+
+The proof first evaluates the discrepancy of the complete square.
+Every residue occurs exactly ⌊J⌋ times. Positivity on the unit classes
+can be used at this point, even when individual terms of the expansion
+have arbitrary complex coefficients.
