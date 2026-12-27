@@ -36,3 +36,4 @@ public import BilinearSampling.Overhead
 public import BilinearSampling.ReciprocalInterval
 public import BilinearSampling.ModePrice
 public import BilinearSampling.ThreeArguments
+public import BilinearSampling.ShiftComparison

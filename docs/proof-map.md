@@ -10,7 +10,7 @@ An open section may contain checked intermediate results. Its full statement is 
 | 3 | Why a second average is needed | Supporting argument | Open |
 | 4 | Two measures on the array | `lem:basic`, `lem:point` | Open |
 | 5 | A reciprocal phase on an interval | `lem:inverse` | Proved, all orders k ≥ 2 |
-| 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Open |
+| 6 | Sampling products of shifted functions | `lem:sample`, `cor:sample`, `lem:color` | Lemma 6.1 proved |
 | 7 | A local variance with its diagonal removed | `lem:gradient`, `prop:regular` | Open |
 | 8 | A mixed fourth moment | `lem:cap`, `lem:G2` | Open |
 | 9 | The second comparison | `lem:cost` | Open |
@@ -41,7 +41,7 @@ An open section may contain checked intermediate results. Its full statement is 
 * `SamplingGram` and `SamplingPrice` give `pointwise_prices` for each pair of characters and `uniform_prices` for a common cutoff.
 * [InverseWave.lean](../BilinearSampling/InverseWave.lean) · `translated` gives the interval version. `dyadic_strong` gives the sharper normalized estimate and `Sampling.lemma_12_1` gives the original estimate with constant 4.
 
-Lemmas 5.1, 12.1 and 14.1 are proved. Eighteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Lemmas 5.1, 6.1, 12.1 and 14.1 are proved. Seventeen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 ## §12. Removing the small denominators
 
@@ -75,3 +75,7 @@ Lemmas 5.1, 12.1 and 14.1 are proved. Eighteen of the 21 numbered statements rem
 
 * [LineSquare](../BilinearSampling/LineSquare.lean), [LineProduct](../BilinearSampling/LineProduct.lean), [LineControl](../BilinearSampling/LineControl.lean) and [LineChain](../BilinearSampling/LineChain.lean) · `Directions.step` and `Directions.twice` give Cauchy–Schwarz along a direction, keeping earlier steps fixed. The remaining factors may occupy an arbitrary number of further directions.
 * [SlopePair](../BilinearSampling/SlopePair.lean) and [ThreeArguments](../BilinearSampling/ThreeArguments.lean) · `Directions.pair_bound` and `Directions.coupled_bound` verify both second-moment savings over any finite field.
+
+* [PackedLines](../BilinearSampling/PackedLines.lean), [SlopeWindow](../BilinearSampling/SlopeWindow.lean), [LocalRates](../BilinearSampling/LocalRates.lean) and [BlockTail](../BilinearSampling/BlockTail.lean) · `Shift.Tail.lift` represents all remaining factors on the field. The terminal weight is arbitrary on the integer interval Q < r ≤ 2Q.
+* [IntegerBlock](../BilinearSampling/IntegerBlock.lean), [BlockPresentation](../BilinearSampling/BlockPresentation.lean) and [BlockControl](../BilinearSampling/BlockControl.lean) · `Shift.Admits` and `Shift.Price` encode the choices of k, factors, and costs in §6. The first position in each block permits either second norm or supremum. The second positions permit both suprema, or the second norm in the first block and a geometric mean in the second.
+* [BlockResponse](../BilinearSampling/BlockResponse.lean), [ComparisonCost](../BilinearSampling/ComparisonCost.lean) and [ShiftComparison](../BilinearSampling/ShiftComparison.lean) · `Shift.compare` gives a closed finite bound and `Sampling.lemma_6_1` proves both assertions of Lemma 6.1. Use k = 0, 1, 3 in the Lean theorem for orders 3, 4, 6 in the paper.

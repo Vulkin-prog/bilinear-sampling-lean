@@ -36,7 +36,7 @@ multiplication by the respective unit phases.
 This is a local improvement. Its effect on the ranges of Theorems 1.1
 and 1.2 has not been established.
 
-Lemmas 5.1, 12.1 and 14.1 are proved. Eighteen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
+Lemmas 5.1, 6.1, 12.1 and 14.1 are proved. Seventeen of the 21 numbered statements remain open, including Theorems 1.1 and 1.2.
 
 Each class may be chosen separately for its modulus. In Theorem 1.2 the subinterval may also depend on the short variable. The long sequence is common to all these choices. Retain the small conductors for general coefficients and both precise ranges of the exponents. The paper concerns unequal lengths and makes no assertion for individual primes.
 
@@ -148,3 +148,22 @@ separate changes of variables. At the second step, bounding the fourth
 factor uniformly leaves an exact product of three second moments. One
 needs distinct slopes only in the first block. The second block may
 use the same slope twice.
+
+## §6. Uniformity in the number of slopes
+
+Lemma 6.1 now holds with any integer order K ≥ 3 and at most K−1
+factors in each block. This includes all the rates from the paper.
+A shorter product is padded by constant functions of slope 1.
+An absent block has width 0, so its independent averaging variable
+costs no factor J. Padding a block containing a single factor uses the
+first position for that factor. Reordering the blocks or factors
+does not affect the scalar product.
+
+Only the arguments in [−12N,12N] are used. Reducing the whole
+interval in an auxiliary field of prime order between 60N and 120N
+is sufficient. The two designated slopes stay nonzero and distinct
+whenever the corresponding integers are distinct. The finite estimate
+works for N ≥ 10, Q,J ≥ 1, QJ = N, M > 0 and every modulus q ≤ 2N.
+The factor multiplying (Q/M) J^t C (q₂/q)^(1/2^K) is at most
+2 · 120³ · overhead(N)^4, uniformly in K. The proof does not
+improve the exponent in the main theorems by itself.
