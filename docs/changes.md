@@ -167,3 +167,21 @@ works for N ≥ 10, Q,J ≥ 1, QJ = N, M > 0 and every modulus q ≤ 2N.
 The factor multiplying (Q/M) J^t C (q₂/q)^(1/2^K) is at most
 2 · 120³ · overhead(N)^4, uniformly in K. The proof does not
 improve the exponent in the main theorems by itself.
+
+## §4. Summing the additive large sieve
+
+Write S(n) for the total squared Fourier mass through denominator n.
+If S(n) ≤ A + Bn², then for integers 0 ≤ a < l the sum of the increments
+(S(d)−S(d−1))/d over a < d ≤ l is at most A/(a+1) + 2Bl.
+Induction uses the potential (S(n)−A)/n. Its contribution to the change
+of the weight at the next step is at most B.
+
+For the translated interval, the large sieve gives A = 28NE and B = 4E,
+where E is the unnormalized squared sequence norm. Taking a = ⌊J⌋ and l = ⌊2Q⌋ gives 44Q times the
+same norm. The use of a+1 avoids a loss when J is not integral.
+
+The two transforms are compared on their actual domains. The additive
+matrix is an orthogonal projection on each row including the trivial
+frequency of denominator 1. Each of its components factors through a
+divisor no larger than J. This proves the compatibility with the
+multiplicative cutoff for any threshold at least J.
