@@ -1,6 +1,6 @@
 name = "BilinearSampling"
 version = "0.1.0"
-defaultTargets = ["BilinearSampling"]
+defaultTargets = ["SamplingSolution"]
 
 [[require]]
 name = "mathlib"
@@ -24,4 +24,12 @@ rev = "d10c6c135cae8eb9598592ce1e4bd730a51b7ca0"
 
 [[lean_lib]]
 name = "BilinearSampling"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "SamplingChallenge"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "SamplingSolution"
 leanOptions = { autoImplicit = false }

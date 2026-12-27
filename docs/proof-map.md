@@ -1,5 +1,7 @@
 # Proof map for sampling
 
+[Independent comparison](statements.md) · [Overview](../README.md)
+
 The table follows the section order and source labels of [the published article](https://doi.org/10.5281/zenodo.25668080).
 Results quoted for bibliographic comparison are outside the claim of verification.
 

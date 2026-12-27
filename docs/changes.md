@@ -1,5 +1,7 @@
 # Mathematical and implementation changes
 
+[Independent comparison](statements.md) · [Overview](../README.md)
+
 ## Source and scope
 
 ## §14. Lifting a discrepancy through arbitrary multiples
@@ -33,8 +35,8 @@ conductors, so c ≤ J². Keeping c for each pair may further improve
 the error. For inverse arguments conjugate the coefficients after
 multiplication by the respective unit phases.
 
-This is a local improvement. Its effect on the ranges of Theorems 1.1
-and 1.2 has not been established.
+This sharper character bound is local. The extensions of the ranges
+proved below come from the additive comparisons in §§9 and 11.
 
 All 21 numbered statements of the paper are proved, including Theorems 1.1 and 1.2 and Corollary 1.3.
 
