@@ -129,3 +129,9 @@ Both lemmas in §4, Lemma 5.1, all three statements of §6, Lemma 7.1, both lemm
 ### Weighted testing in §8
 
 `WeightedTest` proves (split) in its general form and the exact energy identity. `LiftControl`, `LeadingBound` and `TestNorm` isolate the input needed from an exceptional set or from a weighted bound. `RowDamping` applies Lemma 7.1 to this criterion. `FourthMoment` proves (D) and `Sampling.lemma_8_2`.
+
+### Translated rows and the product rule for §9
+
+* `LocalTest` proves (DG) with the diagonal estimated and the bound (gtestnorm) of §10 for any trial weight.
+* `CostPlan`, `ReflectBlock`, `SingleBlock` and `PairBlocks` convert a pair of finite linear combinations to a squared expansion. The two summation variables remain independent.
+* `IntegerTranslate`, `ClassTranslate`, `TranslatedCosts`, `WindowPhase`, `ProjectedPhase` and `OuterCosts` give the cost of the outside translations, colour indicator and low projection.

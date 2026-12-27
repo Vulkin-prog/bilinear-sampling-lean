@@ -1,0 +1,162 @@
+module
+
+public import BilinearSampling.CostArray
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-! # Single-block prices for a prescribed order or for the two orders of Section 9 -/
+
+namespace Sampling
+open Finset Real
+open scoped Classical
+
+@[expose] public section
+noncomputable section
+
+open PrimeVariance
+open FreeNumerator (units upto unit_card sum_reduced sum_val sum_val_units mem_upto upto_pos)
+open scoped ComplexConjugate BigOperators
+
+
+namespace Expansion
+
+open Shift GridRows Repeated Spectrum
+open Arc (Window)
+
+variable {N J Q M C R S P H D U₀ L Λ : ℝ} {d q k n l : ℕ} {a b t : ℤ}
+  {F G V W : ℤ → ℂ} {I U E : Finset ℤ} {s : Finset ℕ} {A B : ℕ → ℂ}
+  {X Y : Column} {α : Type*}
+
+/-- The order in the first case is k+3. In the second case the comparison
+may use order 3 or order 4 depending on the pair of blocks. -/
+inductive Plan
+  | fixed (k : ℕ)
+  | paired
+  deriving DecidableEq
+
+def Plan.orders : Plan → Finset ℕ
+  | .fixed k => {k+3}
+  | .paired => {3,4}
+
+def Plan.rate (p : Plan) (J : ℝ) (k : ℕ) :=
+  match p with
+  | .fixed _ => (1:ℝ)
+  | .paired => if k = 3 then J^20 else J^6
+
+def Plan.bill (p : Plan) (J C : ℝ) : ℕ → ℝ := fun k => C * p.rate J k
+
+variable {p : Plan}
+
+theorem Plan.valid (p : Plan) : ∀ i ∈ p.orders, 3 ≤ i := by
+  intro i hi
+  cases p <;> simp only [orders,mem_insert,mem_singleton] at hi <;> omega
+
+theorem Plan.nonneg (p : Plan) (J : ℝ) (k : ℕ) : 0 ≤ p.rate J k := by
+  cases p
+  · exact zero_le_one
+  · simp only [rate]; split_ifs <;> positivity
+
+def SimpleCost (N : ℝ) (X : Column) (C : ℝ) : Prop :=
+  ∃ x y, Pay N X.f x ∧ Uniform N X.g y ∧ x*y*X.cost ≤ C
+
+def FirstCost (N : ℝ) (X : Column) (C : ℝ) : Prop :=
+  X.b ≠ X.a ∧ ∃ x y, Pay N X.f x ∧ Pay N X.g y ∧ x*y*X.cost ≤ C
+
+def SecondCost (N : ℝ) (X : Column) (C : ℝ) : Prop :=
+  ∃ x y z, Pay N X.f x ∧ Pay N X.g y ∧ Uniform N X.g z ∧ x*√(y*z)*X.cost ≤ C
+
+def Represents (N J Q : ℝ) (k : ℕ) (u : Column → ℝ → Prop)
+    (F : ℤ → ℂ) (C : ℝ) : Prop :=
+  ∃ X : Column, Admits N J Q k X ∧ u X C ∧ X.value = F
+
+/-- A paired block can always be used second. When it cannot be used first,
+its value must also have a representation with only two shifted positions. -/
+def Fits (N J Q : ℝ) (p : Plan) (F : ℤ → ℂ) (C : ℝ) : Prop :=
+  0 ≤ C ∧ match p with
+  | .fixed k => Represents N J Q k (SimpleCost N) F C
+  | .paired => Represents N J Q 1 (SecondCost N) F (C*J^4) ∧
+    (Represents N J Q 0 (SimpleCost N) F (C*J^10) ∨
+     Represents N J Q 1 (FirstCost N) F (C*J^2))
+
+theorem simple_price (h : Scales N J Q) (hx : Admits N J Q k X) (hy : Admits N J Q k Y)
+    (h1 : SimpleCost N X C) (h2 : SimpleCost N Y D) : Price N X Y (C*D) := by
+  obtain ⟨x,y,hf,hg,hc⟩ := h1
+  obtain ⟨u,v,hh,hi,hd⟩ := h2
+  have he := mul_nonneg (mul_nonneg (hh.nonneg h.large) (hi.nonneg h.large)) (hy.nonneg h)
+  have he' := mul_nonneg (mul_nonneg (hf.nonneg h.large) (hg.nonneg h.large)) (hx.nonneg h)
+  refine ⟨x,u,y*v,hf,hh,.sup hg hi,?_⟩
+  exact le_trans (le_of_eq (by ring)) (mul_le_mul hc hd he (he'.trans hc))
+
+theorem mixed_price (h : Scales N J Q) (hx : Admits N J Q 1 X) (hy : Admits N J Q 1 Y)
+    (h1 : FirstCost N X C) (h2 : SecondCost N Y D) : Price N X Y (C*D) := by
+  obtain ⟨hne,x,y,hf,hg,hc⟩ := h1
+  obtain ⟨u,v,z,hh,hi,hz,hd⟩ := h2
+  have he := mul_nonneg (mul_nonneg (hh.nonneg h.large) (sqrt_nonneg (v*z))) (hy.nonneg h)
+  have he' := mul_nonneg (mul_nonneg (hf.nonneg h.large) (hg.nonneg h.large)) (hx.nonneg h)
+  refine ⟨x,u,y*√(v*z),hf,hh,.mixed hne hg hi hz,?_⟩
+  exact le_trans (le_of_eq (by ring)) (mul_le_mul hc hd he (he'.trans hc))
+
+end Expansion
+
+namespace Expansion
+
+open Shift GridRows Repeated Spectrum
+open Arc (Window)
+
+variable {N J Q M C R S P H D U₀ L Λ : ℝ} {d q k n l : ℕ} {a b t : ℤ}
+  {F G V W : ℤ → ℂ} {I U E : Finset ℤ} {s : Finset ℕ} {A B : ℕ → ℂ}
+  {X Y : Column} {α : Type*}
+
+variable {p : Plan}
+
+theorem Fits.one (hj : 1 ≤ J) (p : Plan) : Fits N J Q p 1 1 := by
+  have hp : Pay N (1:ℤ → ℂ) 1 := .sup (fun _ _ => by simp)
+  have hu : Uniform N (1:ℤ → ℂ) 1 := fun _ _ => by simp
+  have hc : ∀ {C : ℝ}, 1 ≤ C → SimpleCost N blank C := by
+    intro C he
+    exact ⟨1,1,hp,hu,by simpa [blank]⟩
+  refine ⟨zero_le_one,?_⟩
+  cases p
+  · exact ⟨blank,.none,hc le_rfl,rfl⟩
+  · refine ⟨⟨blank,.none,⟨1,1,1,hp,hp,hu,?_⟩,rfl⟩,
+      Or.inl ⟨blank,.none,hc (by simpa using one_le_pow₀ (n := 10) hj),rfl⟩⟩
+    simpa [blank] using one_le_pow₀ (n := 4) hj
+
+theorem Fits.pair (h : Scales N J Q) (hf : Fits N J Q p F C) (hg : Fits N J Q p G D) :
+    ∃ k, k+3 ∈ p.orders ∧ ∃ X Y : Column, Admits N J Q k X ∧ Admits N J Q k Y ∧
+      Price N X Y (p.bill J (C*D) (k+3)) ∧ X.value * Y.value = F * G := by
+  cases p with
+  | fixed k =>
+    obtain ⟨X,hx,hx',ex⟩ := hf.2
+    obtain ⟨Y,hy,hy',ey⟩ := hg.2
+    refine ⟨k,by simp [Plan.orders],X,Y,hx,hy,?_,by rw [ex,ey]⟩
+    simpa only [Plan.bill,Plan.rate,mul_one] using simple_price h hx hy hx' hy'
+  | paired =>
+    obtain ⟨hx2,hx1⟩ := hf.2
+    obtain ⟨hy2,hy1⟩ := hg.2
+    rcases hx1 with hv|⟨X,hx,hx',ex⟩
+    · rcases hy1 with hw|⟨Y,hy,hy',ey⟩
+      · obtain ⟨X,hx,hx',ex⟩ := hv
+        obtain ⟨Y,hy,hy',ey⟩ := hw
+        refine ⟨0,by simp [Plan.orders],X,Y,hx,hy,?_,by rw [ex,ey]⟩
+        rw [show Plan.paired.bill J (C*D) (0+3) = C*J^10 * (D*J^10) by
+          simp [Plan.bill,Plan.rate];ring]
+        exact simple_price h hx hy hx' hy'
+      · obtain ⟨X,hx,hx',ex⟩ := hx2
+        refine ⟨1,by simp [Plan.orders],Y,X,hy,hx,?_,by rw [ex,ey,mul_comm]⟩
+        rw [show Plan.paired.bill J (C*D) (1+3) = D*J^2 * (C*J^4) by
+          simp [Plan.bill,Plan.rate];ring]
+        exact mixed_price h hy hx hy' hx'
+    · obtain ⟨Y,hy,hy',ey⟩ := hy2
+      refine ⟨1,by simp [Plan.orders],X,Y,hx,hy,?_,by rw [ex,ey]⟩
+      rw [show Plan.paired.bill J (C*D) (1+3) = C*J^2 * (D*J^4) by
+        simp [Plan.bill,Plan.rate];ring]
+      exact mixed_price h hx hy hx' hy'
+
+end Expansion
+
+end
+end
+end Sampling

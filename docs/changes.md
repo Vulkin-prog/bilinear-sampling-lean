@@ -261,3 +261,7 @@ For data bounded by 4 and of normalized squared norm at most 32, the mean of the
 ### §8, Lemma 8.2
 
 The same test works for any nonnegative row weight with the stated cap and dominated by the squared first array. The proof bounds the lifted weight by its action on arbitrary bounded nonnegative test sequences. This formulation includes the exceptional set in §7 and the weighted inequality of §10. The projection estimate has also been generalized to an arbitrary row budget, with Lemma 8.1 retained as a specialization.
+
+### §9, accounting for coincident shifts
+
+The order-three and order-four estimates are stored separately until the square is formed. A block which can always be used second may admit several representations. For an order-three comparison it can combine equal slopes. For an order-four comparison it can keep them separate when the other block supplies the first pair of distinct slopes. The outside translation is centred at the integer part of the interval origin divided by the modulus. This gives a uniform count even for intervals far from zero.
