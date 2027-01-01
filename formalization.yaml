@@ -12,11 +12,17 @@ project:
     β = 1/266 and θ = 1/800, or β = 1/1030 and θ = 1/2100.
     This also gives estimates for products of two primes with a complex
     divisor-bounded weight, a subset of short primes and an upper bound
-    on the product, all allowed to vary with q and a. The proof gives
-    a maximal mean square inequality for arbitrary bounded coefficients
-    after subtraction of characters of small conductor. Its two cases
-    follow from additive estimates using a partition into two or three
-    colours.
+    on the product, all allowed to vary with q and a. Corollary 1.3
+    gives the same logarithmic saving summed over all q ≤ Y for
+    divisor-bounded long coefficients and short weights satisfying a
+    mean-square bound at each q and a. The short weights may vary with
+    both. We subtract characters of conductor at most (log N)^C for
+    sufficiently large fixed C. Under the Siegel–Walfisz condition on
+    the long coefficients it suffices to subtract the principal
+    character alone. The proof gives a maximal mean square inequality
+    for arbitrary bounded coefficients after subtraction of characters
+    of small conductor. Its two cases follow from additive estimates
+    using a partition into two or three colours.
   authors:
     - name: Brice Pouly
       github: Vulkin-prog

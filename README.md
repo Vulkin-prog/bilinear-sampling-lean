@@ -10,7 +10,7 @@ PDF SHA-256 · `a6e0041a2513ba544683a2f300fd3d464404d04e74d3dd0069ed71752d0e1288
 
 All 21 numbered statements of the paper are proved, including Theorems 1.1 and 1.2 and Corollary 1.3.
 
-`Sampling.additive` proves the two-colour additive sampling bound of §9 for every interval of diameter at most N, independently of its position. `Sampling.additive_three` proves the three-colour estimate of §11 for all supports in the indicated dyad. `Sampling.theorem_1_2` transfers both estimates to the maximal character discrepancy, including a separate choice of interval for each observation.
+`Sampling.additive` proves the two-colour additive sampling bound of §9 for every interval of diameter at most N, independently of its position. [`Sampling.additive_three`](BilinearSampling/ThreeColours.lean#L97) proves the three-colour estimate of §11 for an interval of diameter at most $N$ contained in $(X,2X]$, with $N\le X\le NJ^2$. A sparse support in such an interval is allowed by setting the missing coefficients to zero. `Sampling.theorem_1_2` transfers both estimates to the maximal character discrepancy, including a separate choice of interval for each observation.
 
 The first range of Theorem 1.1 and Corollary 1.3 extends to 0 < 3θ < β and 200β + 198θ < 1, allowing some β for every 0 < θ < 1/798. This follows by [keeping four independent arguments of the third pair of factors](docs/changes.md#the-two-colour-level).
 
